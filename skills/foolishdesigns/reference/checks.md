@@ -29,6 +29,12 @@ foolishdesigns checks its own work. It does not rely on any other skill, plugin 
 - Interactive elements have a visible `:focus-visible` style.
 - Any animation or transition is turned off or reduced under `prefers-reduced-motion: reduce`.
 
+### Composition and design rules
+These need eyes, not the script.
+- The focal point is where the planned composition puts it (`composition.md`, Verify).
+- Spacing comes from one scale, and groups are tighter inside than between (`design-rules.md`).
+- The hierarchy still reads in greyscale.
+
 ### Content
 - No invented specifics the user didn't give (prices, names, dates). Mark placeholders as `[venue]`.
 - Dates: the weekday must match the date. `check.py` checks English dates like "Sunday 19 December 2026" or "Fri, Dec 19" (with no year, it assumes the next such date). Check any other format by hand (`date -d 2026-12-19 +%A`). If they don't match, use the date without the weekday and ask the user.

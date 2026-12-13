@@ -121,6 +121,9 @@ def check(html, css):
 
     # ship-ready
     if re.search(r"<html\b", html, re.I):
+        if not re.search(r"<!--\s*composition:\s*\S", html, re.I):
+            warns.append("no composition recorded: choose one from reference/composition.md and add "
+                         "<!-- composition: <name>; runner-up <name>; focal x%,y% -->")
         if not re.search(r"<title>\s*\S", html, re.I):
             fails.append("no <title>")
         if not re.search(r"<meta[^>]+name=[\"']?viewport", html, re.I):
@@ -155,7 +158,7 @@ def selftest():
     assert any("width/height" in x for x in w), w
     f, w = check('<p>lorem ipsum [venue]</p><img src="https://images.unsplash.com/p" alt="" width=1 height=1>', "")
     assert any("lorem" in x for x in f) and any("credit" in x for x in f) and any("placeholder" in x for x in w), (f, w)
-    good = """<html lang=en><title>t</title><meta name="viewport" content="width=device-width"><style>:root{--bg:#ffffff;--fg:#111111;--font:"Fraunces",serif}
+    good = """<html lang=en><!-- composition: thirds --><title>t</title><meta name="viewport" content="width=device-width"><style>:root{--bg:#ffffff;--fg:#111111;--font:"Fraunces",serif}
     .x{color:var(--fg);background:var(--bg);font-family:var(--font);transition:color .2s}
     a:focus-visible{outline:2px solid var(--fg)}
     @media (prefers-reduced-motion: reduce){.x{transition:none}}</style><a href=#>x</a><img src=a.png alt="" width=10 height=10></html>"""
@@ -174,6 +177,7 @@ def selftest():
     assert date_issues("Monday tasks, 7 sunny days", t) == ([], [])
     f, _ = check("<html lang=en><title>t</title><p>Sunday</p><p>19 December 2026</p></html>", "")
     assert any("Saturday" in x for x in f), f
+    assert any("composition" in x for x in check("<html lang=en><title>t</title></html>", "")[1])
     print("selftest ok")
 
 

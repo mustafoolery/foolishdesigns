@@ -12,6 +12,9 @@ INSPIRATION (what I'm taking)
 - <url>: <observation>
 - <url>: <observation>
 
+COMPOSITION: <name from composition.md> because <one line>; runner-up <name>
+- Focal point: <element> at <x%, y%>; eye path <first → second → third>
+
 LAYOUT
 - Grid: <n cols, gutter, max width; how it changes at ≤640 / ≤1024 / >1024>
 - Sections, top to bottom:

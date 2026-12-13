@@ -44,6 +44,8 @@ If the network or scripts aren't available, use the fallbacks at the end of `ref
 
 ## 4. Plan
 
+Read `reference/composition.md` and `reference/design-rules.md`. Choose the composition that best fits this brief, format and style, and build on the design rules. The style's own rules win any conflict. Record the choice in the HTML `<head>`: `<!-- composition: <name>; runner-up <name>; focal x%,y% -->`, and name it in your reply.
+
 Fill in `reference/plan-template.md`, including the format's own plan items, and show the plan in at most about 30 lines.
 
 - If the format, style and brief are all clear: show the plan and build it in the same turn.
@@ -54,13 +56,14 @@ Fill in `reference/plan-template.md`, including the format's own plan items, and
 Choose the output with `reference/targets.md`, then apply the format's **Build** rules on top.
 
 Check the result yourself. Don't wait for any other tool to catch problems:
-1. **Run the self-check** in `reference/checks.md`. Where code can run, that means `python3 scripts/check.py <output files>`; otherwise go through the checklist by hand. The script covers overused fonts, contrast, hardcoded colours, focus, motion, alt text, weekday/date mismatches and ship-ready basics. Fix every FAIL. Fix each WARN, or say in one line why the style needs it.
+1. **Run the self-check** in `reference/checks.md`. Where code can run, that means `python3 scripts/check.py <output files>`; otherwise go through the checklist by hand. The script covers overused fonts, contrast, hardcoded colours, focus, motion, alt text, weekday/date mismatches, the recorded composition and ship-ready basics. Fix every FAIL. Fix each WARN, or say in one line why the style needs it.
 2. Check the format's **Done when** list.
 3. Check every one of the style's **Must** / **Must not** rules and its **Accessibility traps**.
-4. If a headless browser or screenshot tool is available, render the result and look at it, since the script can't see layout, overlap or clipping. Fix what you see, then re-run the check.
+4. If a headless browser or screenshot tool is available, render the result and look at it, since the script can't see layout, overlap or clipping. Fix what you see, confirm the focal point sits where the chosen composition puts it, then re-run the check.
 
 If another installed tool or hook also flags something, judge it against these rules and fix it if it's right. Never edit that tool's config or add suppressions to it. **Hand-off**: the work is ship-ready only when the self-check passes with no FAIL and the format's Done when list is met. End with:
 - the file paths (and the PNG, for fixed-size formats),
+- the composition used (its name from `composition.md`), why it beat the runner-up, and where the focal point landed,
 - the palette's Coolors link,
 - image credits (or where they are shown),
 - one line on which inspiration shaped the result,

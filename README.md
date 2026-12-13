@@ -8,12 +8,14 @@ A Claude skill that designs and builds **websites, posters, app screens, dashboa
 "make me a swiss-style poster for my friend's bake sale"
 ```
 
+<img src="examples/rohbau-festival-poster/rohbau-poster-v3.png" alt="Brutalist poster for the Rohbau music festival" width="600">
+
 | ![swiss poster](examples/swiss-bake-sale-poster/bake-sale-poster.png) | ![brutalist poster](examples/brutalist-zine-poster/poster.png) | ![minimal poster](examples/minimal-open-mic-poster/open-mic-poster.png) |
 |---|---|---|
 
 ![bauhaus coffee site](examples/bauhaus-coffee-site/desktop.png)
 
-More in [`examples/`](examples/): every one came from a single prompt.
+More in [`examples/`](examples/): all but the Rohbau poster came from a single prompt.
 
 ## Styles (12)
 
@@ -31,9 +33,10 @@ Each style file sets out its philosophy, what it must and must not do, design to
 2. **Researches** 3–5 real examples online and notes what to borrow. It never copies.
 3. **Colours:** uses your brand colours or a Coolors link, the style's own palette, or a generated one (Colormind, or a built-in generator if that's down). You always get a Coolors link to tweak it.
 4. **Photos:** free stock photos, mostly CC0 (StockSnap, the WordPress Photo Directory, Rawpixel, Nappy and WOCinTech, via [Openverse](https://openverse.org)). Credits are added automatically. Unsplash and Pexels are used only if you happen to have a key set.
-5. **Plans** the layout and tokens using the style's rules and an industry guide (20 industries plus a fallback, with compliance flags: no invented reviews, prices or claims).
-6. **Builds** in your project's stack, as a single HTML file, a claude.ai artifact, or in Figma/Framer when those are connected.
-7. **Checks itself:** `scripts/check.py` checks weekday/date mismatches, overused fonts, contrast, focus styles, reduced motion, alt text, page titles, image credits and leftover placeholders. It then renders the design in headless Chromium, looks at it, and fixes what it sees.
+5. **Composes:** picks the composition that fits the brief (rule of thirds, golden ratio, golden spiral, diagonal, symmetry, radial, modular grid, Z/F-pattern and more) and follows shared rules for spacing, layout, type and colour.
+6. **Plans** the layout and tokens using the style's rules and an industry guide (20 industries plus a fallback, with compliance flags: no invented reviews, prices or claims).
+7. **Builds** in your project's stack, as a single HTML file, a claude.ai artifact, or in Figma/Framer when those are connected.
+8. **Checks itself:** `scripts/check.py` checks weekday/date mismatches, overused fonts, contrast, focus styles, reduced motion, alt text, page titles, image credits and leftover placeholders. It then renders the design in headless Chromium, looks at it, and fixes what it sees.
 
 ## Install
 
