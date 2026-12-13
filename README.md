@@ -33,7 +33,7 @@ Each style file sets out its philosophy, what it must and must not do, design to
 4. **Photos:** free stock photos, mostly CC0 (StockSnap, the WordPress Photo Directory, Rawpixel, Nappy and WOCinTech, via [Openverse](https://openverse.org)). Credits are added automatically. Unsplash and Pexels are used only if you happen to have a key set.
 5. **Plans** the layout and tokens using the style's rules and an industry guide (20 industries plus a fallback, with compliance flags: no invented reviews, prices or claims).
 6. **Builds** in your project's stack, as a single HTML file, a claude.ai artifact, or in Figma/Framer when those are connected.
-7. **Checks itself:** `scripts/check.py` checks overused fonts, contrast, focus styles, reduced motion, alt text, page titles, image credits and leftover placeholders. It then renders the design in headless Chromium, looks at it, and fixes what it sees.
+7. **Checks itself:** `scripts/check.py` checks weekday/date mismatches, overused fonts, contrast, focus styles, reduced motion, alt text, page titles, image credits and leftover placeholders. It then renders the design in headless Chromium, looks at it, and fixes what it sees.
 
 ## Install
 
@@ -46,7 +46,7 @@ ln -s "$PWD"/foolishdesigns/commands/*.md ~/.claude/commands/   # optional: /web
 ```
 Then type `/foolishdesigns`, `/poster`, `/website` and so on, or just ask for "a memphis-style flyer for…".
 
-**claude.ai / Claude Design:** zip `skills/foolishdesigns` and upload it under Settings → Capabilities → Skills. On claude.ai there are no slash commands, so just ask in plain words ("poster", "website" and so on).
+**claude.ai / Claude Design:** download `foolishdesigns.zip` from the [latest release](https://github.com/mustafoolery/foolishdesigns/releases/latest) (or zip `skills/foolishdesigns` yourself, with the folder at the zip root), then go to **Customize → Skills → Add → Upload skill**. On claude.ai there are no slash commands, so just ask in plain words ("poster", "website" and so on).
 
 **Optional:** Python 3 (for the scripts) and a headless Chromium (e.g. `npx playwright install chromium-headless-shell`) so the skill can render and look at its work.
 

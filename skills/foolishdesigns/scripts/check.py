@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """foolishdesigns self-check: python3 check.py page.html [style.css ...] | --selftest
 Prints FAIL/WARN lines. Exit 1 if any FAIL. Standard library only."""
+import datetime
 import re
 import sys
 
@@ -21,6 +22,42 @@ def lum(hex_):
 def contrast(a, b):
     hi, lo = sorted([lum(a), lum(b)], reverse=True)
     return (hi + 0.05) / (lo + 0.05)
+
+
+WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+_WD = r"(monday|mon|tuesday|tues|tue|wednesday|wed|thursday|thurs|thu|friday|fri|saturday|sat|sunday|sun)\.?"
+_MO = r"(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\.?"
+_DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
+_YR = r"(?:,?\s+(\d{4}))?"
+DATE_RES = [  # "Sunday 19 December 2026" and "Friday, Dec 19th, 2026"
+    (re.compile(rf"\b{_WD},?\s+{_DAY}\s+{_MO}\b{_YR}", re.I), (1, 2, 3, 4)),
+    (re.compile(rf"\b{_WD},?\s+{_MO}\s+{_DAY}\b{_YR}", re.I), (1, 3, 2, 4)),
+]
+# shortcut: English day/month names only, no numeric dates like 19/12; add patterns if other languages are needed
+
+
+def date_issues(text, today=None):
+    """Weekday names that don't match their date. Explicit year: FAIL. No year: the next such date from today: WARN."""
+    today = today or datetime.date.today()
+    fails, warns = [], []
+    for rx, (iw, idy, imo, iyr) in DATE_RES:
+        for m in rx.finditer(text):
+            wd = WEEKDAYS.index(m.group(iw).lower()[:3])
+            day, mon = int(m.group(idy)), MONTHS.index(m.group(imo).lower()[:3]) + 1
+            year = int(m.group(iyr)) if m.group(iyr) else None
+            try:
+                d = datetime.date(year or today.year, mon, day)
+                if not year and d < today:
+                    d = d.replace(year=today.year + 1)
+            except ValueError:
+                (fails if year else warns).append(f"'{m.group(0)}' is not a real date")
+                continue
+            if d.weekday() != wd:
+                real = d.strftime("%A")
+                msg = f"'{m.group(0)}': {d:%d %b %Y} is a {real}" + ("" if year else " (no year given; assumed the next one)")
+                (fails if year else warns).append(msg + ". Drop the weekday or fix the date, and ask the user which is right")
+    return fails, warns
 
 
 def check(html, css):
@@ -76,6 +113,12 @@ def check(html, css):
     if re.search(r"<html\b", html, re.I) and not re.search(r"<html\b[^>]*\blang=", html, re.I):
         fails.append("<html> has no lang attribute")
 
+    # dates: weekday must match the date
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)))
+    df, dw = date_issues(text)
+    fails += df
+    warns += dw
+
     # ship-ready
     if re.search(r"<html\b", html, re.I):
         if not re.search(r"<title>\s*\S", html, re.I):
@@ -118,6 +161,19 @@ def selftest():
     @media (prefers-reduced-motion: reduce){.x{transition:none}}</style><a href=#>x</a><img src=a.png alt="" width=10 height=10></html>"""
     f, w = check(good, "")
     assert not f and not w, (f, w)
+    t = datetime.date(2026, 12, 13)
+    f, w = date_issues("Sunday 19 December 2026", t)
+    assert f and "Saturday" in f[0], f
+    assert date_issues("Saturday 19 December 2026", t) == ([], [])
+    assert date_issues("Friday, Dec 19th, 2026 at 8pm", t)[0]
+    assert date_issues("Sat, December 19th 2026", t) == ([], [])
+    f, w = date_issues("Saturday 20 Dec", t)
+    assert not f and w and "Sunday" in w[0], w
+    assert date_issues("Thursday, January 8", t)[1]  # next Jan 8 is 2027, a Friday
+    assert date_issues("JAN 08 2027, doors 7pm, Monitor sun 30 feb", t)[1]  # Feb 30 isn't real
+    assert date_issues("Monday tasks, 7 sunny days", t) == ([], [])
+    f, _ = check("<html lang=en><title>t</title><p>Sunday</p><p>19 December 2026</p></html>", "")
+    assert any("Saturday" in x for x in f), f
     print("selftest ok")
 
 

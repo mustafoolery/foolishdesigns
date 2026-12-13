@@ -31,7 +31,7 @@ foolishdesigns checks its own work. It does not rely on any other skill, plugin 
 
 ### Content
 - No invented specifics the user didn't give (prices, names, dates). Mark placeholders as `[venue]`.
-- Dates: check that the weekday matches the date (`date -d 2026-12-19 +%A`). If they don't match, use the date without the weekday and ask the user.
+- Dates: the weekday must match the date. `check.py` checks English dates like "Sunday 19 December 2026" or "Fri, Dec 19" (with no year, it assumes the next such date). Check any other format by hand (`date -d 2026-12-19 +%A`). If they don't match, use the date without the weekday and ask the user.
 
 ### Ship-ready
 - A `<title>`, `<meta name="viewport">` and, for websites, a meta description and Open Graph title/image.

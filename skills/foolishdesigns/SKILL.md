@@ -1,9 +1,11 @@
 ---
 name: foolishdesigns
-description: Design and build a website, poster, app screen, dashboard, social post or UI component in a named design style (brutalist, swiss, editorial, neo-brutalist, minimal, glass, retro-terminal, y2k, bauhaus, art-deco, memphis, cyberpunk). Works for any industry. Researches real inspiration online, builds a colour palette (Coolors links, Colormind) and pulls free licensed stock photos (no API key needed), plans layout and tokens from the style's philosophy, then builds a ship-ready result as code, an artifact, or a Figma/Framer design. Use when the user types /foolishdesigns, /website, /poster, /app, /dashboard, /social or /component, says "foolishdesigns <style>", or asks for something "in a bauhaus / swiss / y2k / ... style" or to "make it look <style>".
+description: Design websites, posters, apps, dashboards, social posts or UI in a named style (brutalist, swiss, bauhaus, y2k, cyberpunk...). Use for /foolishdesigns, /poster, /website or "make it look <style>".
 ---
 
 # foolishdesigns
+
+Styles: brutalist, swiss, editorial, neo-brutalist, minimal, glass, retro-terminal, y2k, bauhaus, art-deco, memphis, cyberpunk. Formats: website, poster, app, dashboard, social, component. Works for any industry; no API keys needed.
 
 There is one workflow, and it runs from start to finish without stopping unless something essential is missing. The **style** (how it looks) is set in `styles/<name>.md`. The **format** (what is being made) is set in `formats/<name>.md`. Every design uses exactly one format and one or two styles.
 
@@ -52,7 +54,7 @@ Fill in `reference/plan-template.md`, including the format's own plan items, and
 Choose the output with `reference/targets.md`, then apply the format's **Build** rules on top.
 
 Check the result yourself. Don't wait for any other tool to catch problems:
-1. **Run the self-check** in `reference/checks.md`. Where code can run, that means `python3 scripts/check.py <output files>`; otherwise go through the checklist by hand. It covers overused fonts, contrast, hardcoded colours, focus, motion, alt text and date/weekday mismatches. Fix every FAIL. Fix each WARN, or say in one line why the style needs it.
+1. **Run the self-check** in `reference/checks.md`. Where code can run, that means `python3 scripts/check.py <output files>`; otherwise go through the checklist by hand. The script covers overused fonts, contrast, hardcoded colours, focus, motion, alt text, weekday/date mismatches and ship-ready basics. Fix every FAIL. Fix each WARN, or say in one line why the style needs it.
 2. Check the format's **Done when** list.
 3. Check every one of the style's **Must** / **Must not** rules and its **Accessibility traps**.
 4. If a headless browser or screenshot tool is available, render the result and look at it, since the script can't see layout, overlap or clipping. Fix what you see, then re-run the check.
