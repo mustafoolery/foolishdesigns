@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write  # only used by the release step on tags
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Script self-tests
+        working-directory: skills/foolishdesigns/scripts
+        run: for s in *.py; do python3 "$s" --selftest; done
+      - name: check.py on every example
+        run: |
+          find examples -mindepth 2 -name '*.html' -print0 |
+            xargs -0 -n1 sh -c 'echo "== $0"; python3 skills/foolishdesigns/scripts/check.py "$0"'
+      - name: Build zip
+        run: cd skills && zip -r ../foolishdesigns.zip foolishdesigns -x '*__pycache__*' '*.pyc'
+      - name: Attach zip to release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release upload "$TAG" foolishdesigns.zip --clobber ||
+            gh release create "$TAG" foolishdesigns.zip --generate-notes
