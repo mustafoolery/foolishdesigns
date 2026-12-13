@@ -136,7 +136,7 @@ def check(html, css):
         fails.append("stock photos used but no visible credit (see reference/assets.md)")
     if re.search(r"lorem ipsum", html, re.I):
         fails.append("lorem ipsum left in the page")
-    holders = re.findall(r"\[[a-z][^\]\n<>]{2,60}\]", re.sub(r"<[^>]+>", " ", html))
+    holders = re.findall(r"\[[a-z][^\]\n<>]{2,60}\]", text)  # text has <style>/<script> stripped, so CSS like a[aria-current] is not a placeholder
     if holders:
         warns.append(f"{len(holders)} placeholder(s) to fill before shipping, e.g. {holders[0]}")
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
@@ -178,6 +178,7 @@ def selftest():
     f, _ = check("<html lang=en><title>t</title><p>Sunday</p><p>19 December 2026</p></html>", "")
     assert any("Saturday" in x for x in f), f
     assert any("composition" in x for x in check("<html lang=en><title>t</title></html>", "")[1])
+    assert not any("placeholder" in x for x in check('<style>a[aria-current="page"]{color:red}</style>', "")[1])
     print("selftest ok")
 
 
