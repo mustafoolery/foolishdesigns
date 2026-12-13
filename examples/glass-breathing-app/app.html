@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide: breathing app screens (glass)</title>
+<!-- composition: modular grid; runner-up centred symmetry; focal 50%,83% of the Home frame (Start button, thumb zone) -->
+<!-- prompt: /app glass breathing exercise app called Tide: home, a running session, and history with an empty state -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1020;
+  --page: #07080f;
+  --blob-1: #7b5cff; --blob-2: #00c2ff; --blob-3: #ff6ad5;
+  --glass: rgba(255,255,255,0.12);
+  --glass-strong: rgba(255,255,255,0.20);
+  --glass-border: rgba(255,255,255,0.28);
+  --glass-solid: rgba(20,22,40,0.85);
+  --edge-light: inset 0 1px 0 rgba(255,255,255,0.35);
+  --glass-tint: rgba(14,16,32,0.45);   /* dark glass for chrome that sits over the brightest blobs */
+  --fg: #ffffff;
+  --muted: rgba(255,255,255,0.80);
+  --accent: #8ef0ff;
+  --on-accent: #0e1020;
+  --font: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --step--1: 0.875rem; --step-0: 1rem; --step-1: 1.25rem; --step-2: 2rem; --step-3: 3rem;
+  --w-medium: 500; --w-semi: 600; --w-bold: 700;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 80px;
+  --blur: blur(24px) saturate(150%);
+  --radius: 22px; --radius-sm: 14px; --radius-pill: 999px; --radius-device: 52px;
+  --shadow: 0 20px 60px rgba(0,0,0,0.35);
+  --motion: 400ms cubic-bezier(.2,.8,.2,1);
+  --drift: 30s;
+  --breath: 16s;
+  --device-w: 390px; --device-h: 844px;
+  --status-h: 47px; --home-h: 34px; --tab-h: 64px;
+  --touch: 44px;
+  --orb: 220px;
+  --blob: 340px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--page); color: var(--fg); font-family: var(--font); }
+body { padding: var(--space-7) var(--space-5); }
+.page-head { max-width: 1260px; margin: 0 auto var(--space-6); }
+.page-head h1 { font-size: var(--step-2); font-weight: var(--w-bold); }
+.page-head p { color: var(--muted); margin-top: var(--space-2); }
+.screens { display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: center; list-style: none; padding: 0; }
+.screens > li { display: grid; gap: var(--space-3); justify-items: center; }
+.screen-label { color: var(--muted); font-size: var(--step--1); font-weight: var(--w-medium); }
+
+/* device frame */
+.device {
+  position: relative; width: var(--device-w); height: var(--device-h); overflow: hidden;
+  border-radius: var(--radius-device); background: var(--bg);
+  box-shadow: var(--shadow), 0 0 0 1px var(--glass-border);
+  display: flex; flex-direction: column; isolation: isolate;
+}
+.device:target { box-shadow: var(--shadow), 0 0 0 3px var(--accent); }
+
+/* colour field behind the glass */
+.blobs { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.blobs span { position: absolute; width: var(--blob); height: var(--blob); border-radius: 50%; filter: blur(60px); opacity: .55; animation: drift var(--drift) ease-in-out infinite alternate; }
+.blobs span:nth-child(1) { background: var(--blob-1); top: -8%; left: -25%; }
+.blobs span:nth-child(2) { background: var(--blob-2); top: 38%; right: -35%; animation-delay: -10s; }
+.blobs span:nth-child(3) { background: var(--blob-3); bottom: -12%; left: 5%; animation-delay: -20s; }
+@keyframes drift { to { transform: translate(40px, -60px) scale(1.15); } }
+
+/* platform chrome */
+.status { height: var(--status-h); display: flex; align-items: end; justify-content: space-between; padding: 0 var(--space-6) var(--space-2); font-size: var(--step-0); font-weight: var(--w-semi); }
+.status svg { height: 12px; fill: var(--fg); }
+.home-ind { height: var(--home-h); display: grid; place-items: center; }
+.home-ind::before { content: ""; width: 134px; height: 5px; border-radius: var(--radius-pill); background: var(--fg); }
+
+.body { flex: 1; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-5); min-height: 0; }
+.eyebrow { color: var(--muted); font-size: var(--step--1); font-weight: var(--w-medium); }
+.title { font-size: var(--step-2); font-weight: var(--w-bold); line-height: 1.1; }
+
+/* shared components, styled once */
+.glass {
+  /* white frost over a dark tint: white fill alone loses contrast over the bright cyan blob */
+  background: linear-gradient(var(--glass), var(--glass)), var(--glass-tint); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: var(--shadow), var(--edge-light);
+}
+.glass--strong { background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--glass-tint); }
+.card { padding: var(--space-5); display: grid; gap: var(--space-3); }
+.card h3 { font-size: var(--step-1); font-weight: var(--w-semi); }
+.card p { color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
+.chips { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.chip { padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--glass-border); font-size: var(--step--1); font-weight: var(--w-medium); }
+
+.btn {
+  min-height: var(--touch); min-width: var(--touch); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill); border: 1px solid var(--glass-border);
+  font: var(--w-semi) var(--step-0)/1 var(--font); color: var(--fg); text-decoration: none; cursor: pointer;
+  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  transition: transform var(--motion), background var(--motion);
+}
+.btn--primary { background: var(--accent); color: var(--on-accent); border-color: transparent; width: 100%; min-height: 56px; font-size: var(--step-1); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn--icon { padding: 0; width: 72px; height: 72px; }
+.btn--icon svg { width: 28px; height: 28px; fill: currentColor; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn--primary:focus-visible { outline-color: var(--fg); }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--touch); padding: var(--space-3) var(--space-4); }
+.row + .row { border-top: 1px solid var(--glass-border); }
+.row strong { font-weight: var(--w-semi); }
+.row span { color: var(--muted); font-size: var(--step--1); }
+.list { padding: var(--space-1) 0; }
+
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-2); text-align: center; font-size: var(--step--1); color: var(--muted); }
+.week b { display: block; margin: var(--space-2) auto 0; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted); }
+.week b.done { background: var(--accent); border-color: var(--accent); }
+
+.tabbar { margin: 0 var(--space-4); height: var(--tab-h); display: grid; grid-template-columns: repeat(3, 1fr); border-radius: var(--radius-pill); }
+.tabbar a { display: grid; place-items: center; align-content: center; gap: 2px; color: var(--muted); text-decoration: none; font-size: 0.75rem; font-weight: var(--w-medium); min-height: var(--touch); border-radius: var(--radius-pill); }
+.tabbar svg { width: 22px; height: 22px; fill: currentColor; }
+.tabbar a[aria-current="page"] { color: var(--fg); background: var(--glass-strong); margin: var(--space-1); }
+
+.push { margin-top: auto; }
+
+/* session */
+.session .body { align-items: center; text-align: center; }
+.orb-wrap { flex: 1; display: grid; place-items: center; width: 100%; }
+.orb { width: var(--orb); height: var(--orb); border-radius: 50%; display: grid; place-items: center; align-content: center; gap: var(--space-1); animation: breathe var(--breath) ease-in-out infinite; }
+.orb .phase { font-size: var(--step-1); font-weight: var(--w-semi); }
+.orb .count { font-size: var(--step-3); font-weight: var(--w-bold); line-height: 1; font-variant-numeric: tabular-nums; }
+@keyframes breathe { 0%, 100% { transform: scale(.82); } 25%, 50% { transform: scale(1.12); } }
+.progress { width: 100%; display: grid; gap: var(--space-2); font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; border-radius: var(--radius-pill); background: var(--glass-strong); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 40%; background: var(--accent); border-radius: inherit; }
+.times { display: flex; justify-content: space-between; }
+.controls .btn { background: var(--glass-tint); }
+.controls { display: flex; justify-content: center; align-items: center; gap: var(--space-6); }
+
+/* empty state */
+.empty { flex: 1; display: grid; align-content: center; justify-items: center; text-align: center; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
+.empty svg { width: 96px; height: 96px; fill: none; stroke: var(--accent); stroke-width: 2; }
+.empty h2 { font-size: var(--step-1); font-weight: var(--w-semi); }
+.empty p { color: var(--muted); line-height: 1.5; max-width: 26ch; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass, .btn { background: var(--glass-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .btn, .glass--strong { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blobs span, .orb { animation: none; }
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
+}
+@media (max-width: 440px) {
+  body { padding: var(--space-4) 0; }
+  .page-head { padding: 0 var(--space-4); }
+}
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>Tide: three screens</h1>
+  <p>Glass style, 390×844 mobile frames. Tap the tab bar to jump between screens.</p>
+</header>
+
+<main>
+<ul class="screens">
+  <!-- 1. Home -->
+  <li>
+    <section class="device" id="home" aria-labelledby="home-title">
+      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 64 12"><rect x="0" y="8" width="3" height="4"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><rect x="15" y="0" width="3" height="12"/><rect x="36" y="1" width="24" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="38" y="3" width="17" height="6" rx="1.5"/></svg></div>
+      <div class="body">
+        <div>
+          <p class="eyebrow">Good evening</p>
+          <h2 class="title" id="home-title">Ready to slow down?</h2>
+        </div>
+        <article class="glass card">
+          <div class="chips"><span class="chip">5 min</span><span class="chip">4 · 4 · 4 · 4</span></div>
+          <h3>Box breathing</h3>
+          <p>Breathe in, hold, breathe out, hold, four counts each. A steady pattern for winding down.</p>
+        </article>
+        <section class="glass card" aria-label="This week">
+          <h3>This week</h3>
+          <div class="week" role="img" aria-label="Sessions done on Monday, Tuesday and Thursday">
+            <span>M<b class="done"></b></span><span>T<b class="done"></b></span><span>W<b></b></span><span>T<b class="done"></b></span><span>F<b></b></span><span>S<b></b></span><span>S<b></b></span>
+          </div>
+        </section>
+        <a class="btn btn--primary push" href="#session">Start session</a>
+      </div>
+      <nav class="glass tabbar" aria-label="Main">
+        <a href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg>Today</a>
+        <a href="#session"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4"/></svg>Breathe</a>
+        <a href="#history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/></svg>History</a>
+      </nav>
+      <div class="home-ind" aria-hidden="true"></div>
+    </section>
+    <span class="screen-label">1 · Home</span>
+  </li>
+
+  <!-- 2. Session -->
+  <li>
+    <section class="device session" id="session" aria-labelledby="session-title">
+      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 64 12"><rect x="0" y="8" width="3" height="4"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><rect x="15" y="0" width="3" height="12"/><rect x="36" y="1" width="24" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="38" y="3" width="17" height="6" rx="1.5"/></svg></div>
+      <div class="body">
+        <div>
+          <p class="eyebrow">Box breathing</p>
+          <h2 class="title" id="session-title">Follow the circle</h2>
+        </div>
+        <div class="orb-wrap">
+          <div class="orb glass glass--strong" role="timer" aria-live="off" aria-label="Breathe in, 3 counts left">
+            <span class="phase">Breathe in</span>
+            <span class="count">3</span>
+          </div>
+        </div>
+        <div class="progress">
+          <div class="bar" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="300" aria-valuenow="120" aria-valuetext="2 of 5 minutes"><i></i></div>
+          <div class="times"><span>2:00</span><span>5:00</span></div>
+        </div>
+        <div class="controls">
+          <a class="btn" href="#home">End</a>
+          <button class="btn btn--icon" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <a class="btn" href="#history">Log</a>
+        </div>
+      </div>
+      <div class="home-ind" aria-hidden="true"></div>
+    </section>
+    <span class="screen-label">2 · Session running</span>
+  </li>
+
+  <!-- 3. History, empty state -->
+  <li>
+    <section class="device" id="history" aria-labelledby="history-title">
+      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 64 12"><rect x="0" y="8" width="3" height="4"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><rect x="15" y="0" width="3" height="12"/><rect x="36" y="1" width="24" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="38" y="3" width="17" height="6" rx="1.5"/></svg></div>
+      <div class="body">
+        <div>
+          <p class="eyebrow">History</p>
+          <h2 class="title" id="history-title">Your sessions</h2>
+        </div>
+        <div class="glass empty">
+          <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="16"/><circle cx="48" cy="48" r="30" opacity=".6"/><circle cx="48" cy="48" r="44" opacity=".3"/></svg>
+          <h2>No sessions yet</h2>
+          <p>Finished sessions show up here, so you can see your week at a glance.</p>
+        </div>
+        <a class="btn btn--primary" href="#session">Start your first session</a>
+      </div>
+      <nav class="glass tabbar" aria-label="Main">
+        <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg>Today</a>
+        <a href="#session"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4"/></svg>Breathe</a>
+        <a href="#history" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/></svg>History</a>
+      </nav>
+      <div class="home-ind" aria-hidden="true"></div>
+    </section>
+    <span class="screen-label">3 · History, empty state</span>
+  </li>
+</ul>
+</main>
+</body>
+</html>

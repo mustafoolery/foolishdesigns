@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday Art Club: Instagram post (memphis, 1080×1350)</title>
+<!-- composition: diagonal; runner-up frame within a frame; focal 47%,40% (the hook block) -->
+<!-- prompt: memphis instagram post for our free Saturday art club for kids 6-11 at Elm Street Library, 10am to noon, just drop in -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fff6e8;
+  --fg: #111111;
+  --pink: #ff5fa2; --teal: #1fb5ac; --yellow: #ffd23f; --lilac: #b49cff; --coral: #ff7b54; --paper: #ffffff;
+  --page: #e9e1d4;
+  --font-display: "Rubik Mono One", "Bungee", "Archivo Black", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --w: 1080px; --h: 1350px;
+  --margin: 72px;
+  --hook: 116px; --title: 44px; --body: 34px; --tag: 30px;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px;
+  --stroke: 6px;
+  --border: var(--stroke) solid var(--fg);
+  --shadow: 14px 14px 0 var(--fg);
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E");
+  --dots: radial-gradient(var(--fg) 4px, transparent 4.5px) 0 0 / 36px 36px;
+  --zigzag: linear-gradient(135deg, var(--fg) 25%, transparent 25%) -24px 0 / 48px 48px, linear-gradient(225deg, var(--fg) 25%, transparent 25%) -24px 0 / 48px 48px;
+  --tilt-a: -4deg; --tilt-b: 3deg;
+}
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--page); }
+body { min-height: 100vh; display: grid; place-items: center; overflow: hidden; }
+body.export { display: block; }
+
+.frame { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body); transform-origin: center; flex: none; }
+
+/* pattern blocks, behind everything */
+.block { position: absolute; border: var(--border); }
+.block--dots { top: -40px; right: -40px; width: 520px; height: 560px; background: var(--dots), var(--teal); }
+.block--zig { bottom: -40px; left: -40px; width: 600px; height: 400px; background: var(--zigzag), var(--lilac); }
+
+.shapes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shapes .ink { stroke: var(--fg); stroke-width: 6; stroke-linejoin: round; }
+.shapes .no-fill { fill: none; }
+.f-pink { fill: var(--pink); } .f-yellow { fill: var(--yellow); } .f-coral { fill: var(--coral); } .f-teal { fill: var(--teal); } .f-lilac { fill: var(--lilac); } .f-ink { fill: var(--fg); } .f-paper { fill: var(--paper); }
+
+/* the focal block: solid fill, so no pattern ever sits under text */
+.hook { position: absolute; left: var(--margin); top: 250px; width: fit-content; padding: var(--space-4) var(--space-4) var(--space-5); background: var(--yellow); border: var(--border); box-shadow: var(--shadow); transform: rotate(var(--tilt-a)); }
+.hook h1 { font: var(--hook)/0.98 var(--font-display); letter-spacing: -0.04em; word-spacing: -0.4em;  /* Rubik Mono One is monospaced: spaces and periods are a full cell wide */
+  text-transform: uppercase; }
+.hook h1 span { display: block; }
+.hook h1 i { font-style: normal; margin-left: -0.3em; }  /* pull the full-width mono period back to the word */
+.hook .rule { height: 24px; margin: var(--space-3) 0 var(--space-2); background: var(--squiggle) repeat-x 0 0 / 80px 24px; width: 100%; }
+.hook p { font-size: var(--body); font-weight: 700; }
+
+.sticker { position: absolute; left: 760px; top: 140px; width: 230px; height: 230px; border-radius: 50%; background: var(--pink); border: var(--border); display: grid; place-items: center; text-align: center; transform: rotate(12deg); font: var(--tag)/1.1 var(--font-display); }
+
+.details { position: absolute; right: var(--margin); bottom: 150px; width: 560px; padding: var(--space-4); background: var(--paper); border: var(--border); box-shadow: var(--shadow); transform: rotate(var(--tilt-b)); display: grid; gap: var(--space-2); }
+.details h2 { font: var(--title)/1.05 var(--font-display); text-transform: uppercase; }
+.details ul { list-style: none; display: grid; gap: var(--space-1); font-size: var(--body); font-weight: 500; line-height: 1.25; }
+.details li strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="frame" aria-label="Instagram post, 1080 by 1350">
+  <div class="block block--dots" aria-hidden="true"></div>
+  <div class="block block--zig" aria-hidden="true"></div>
+
+  <svg class="shapes" viewBox="0 0 1080 1350" aria-hidden="true">
+    <!-- half circle, top left -->
+    <path class="f-coral ink" d="M60 200 A110 110 0 0 1 280 200 Z"/>
+    <!-- squiggle running along the diagonal -->
+    <path class="ink no-fill" d="M120 720 q40 -50 80 0 t80 0 t80 0 t80 0 t80 0" stroke-width="10"/>
+    <!-- cylinder -->
+    <g transform="rotate(-14 200 960)"><rect class="f-pink ink" x="130" y="880" width="140" height="170"/><ellipse class="f-pink ink" cx="200" cy="880" rx="70" ry="26"/><ellipse class="f-pink ink" cx="200" cy="1050" rx="70" ry="26"/></g>
+    <!-- triangle -->
+    <path class="f-yellow ink" d="M900 620 L1010 820 L790 800 Z"/>
+    <!-- confetti -->
+    <rect class="f-ink" x="420" y="140" width="34" height="12" transform="rotate(30 437 146)"/>
+    <rect class="f-pink ink" x="560" y="110" width="40" height="40" transform="rotate(20 580 130)"/>
+    <circle class="f-teal ink" cx="520" cy="820" r="22"/>
+    <rect class="f-ink" x="650" y="760" width="40" height="12" transform="rotate(-40 670 766)"/>
+    <circle class="f-coral ink" cx="960" cy="1270" r="26"/>
+    <rect class="f-ink" x="350" y="1250" width="40" height="12" transform="rotate(15 370 1256)"/>
+    <path class="f-lilac ink" d="M80 560 l30 -50 l30 50 Z"/>
+  </svg>
+
+  <section class="hook">
+    <h1><span>Make a</span><span>mess<i>.</i></span><span>Make art<i>.</i></span></h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p>Saturday Art Club for kids</p>
+  </section>
+
+  <div class="sticker" aria-hidden="true">FREE<br>AGES<br>6–11</div>
+
+  <section class="details" aria-label="When and where">
+    <h2>Every Saturday</h2>
+    <ul>
+      <li><strong>10am–noon</strong></li>
+      <li>Elm Street Library</li>
+      <li>Free, ages 6–11, just drop in</li>
+    </ul>
+  </section>
+</main>
+<script>
+  // Preview scaling only; ?export renders at 1:1 for the PNG.
+  if (location.search.includes('export')) document.body.classList.add('export');
+  else {
+    const f = document.querySelector('.frame');
+    const fit = () => f.style.transform = `scale(${Math.min(innerWidth / 1140, innerHeight / 1410, 1)})`;
+    addEventListener('resize', fit); fit();
+  }
+</script>
+</body>
+</html>
