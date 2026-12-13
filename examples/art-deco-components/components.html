@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Room components: art deco specimen sheet</title>
+<!-- composition: centred symmetry; runner-up modular grid; focal 50%,26% of the first screen (the title under the sunburst) -->
+<!-- prompt: /component art-deco buttons, text field, reservation card and navbar for a supper club called the Meridian Room -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Re-theme by swapping this block: every component reads only these tokens. */
+:root {
+  --bg: #0d0d0d;
+  --bg-alt: #0f3b33;
+  --fg: #f3ead7;
+  --muted: #b9ae97;
+  --gold: #c9a24a;
+  --gold-light: #e7c97a;
+  --gold-dark: #8c6a23;
+  --gold-grad: linear-gradient(180deg, #f2d98c 0%, #c9a24a 45%, #8c6a23 100%);
+  --on-gold: #0d0d0d;
+  --error: #f08a7e;
+  --disabled-fg: #8f8774;
+  --disabled-line: #4a463d;
+  --accent: var(--gold);
+  --font-display: "Poiret One", "Limelight", "Josefin Sans", serif;
+  --font-body: "Josefin Sans", "Montserrat", sans-serif;
+  --w-regular: 400; --w-bold: 600;
+  --tracking-display: 0.18em; --tracking-caps: 0.14em;
+  --step--1: 0.8125rem; --step-0: 1rem; --step-1: 1.375rem; --step-2: 2.5rem; --step-3: clamp(3rem, 7vw, 5.5rem);
+  --leading: 1.5; --leading-display: 1.05;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px; --space-5: 64px; --space-6: 96px;
+  --line-w: 1px; --rule-gap: 4px; --focus-w: 2px; --focus-gap: 4px;
+  --line: var(--line-w) solid var(--gold);
+  --control-h: 48px; --control-min-w: 160px; --cell-w: 200px;
+  --notch: 10px; --notch-lg: 18px;
+  --field-w: 300px; --card-w: 360px; --sheet-w: 1120px;
+  --sun-size: 520px;
+  --radius: 0;
+  --shadow: none;
+  --motion: 700ms cubic-bezier(.2,.7,.1,1);
+  --motion-fast: 200ms ease-out;
+  --spin: 1.6s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--fg); font: var(--w-regular) var(--step-0)/var(--leading) var(--font-body); }
+body { padding: 0 var(--space-3) var(--space-6); }
+.sheet { max-width: var(--sheet-w); margin: 0 auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- sheet chrome ---------- */
+.portal { position: relative; isolation: isolate; text-align: center; padding: calc(var(--sun-size) / 2 + var(--space-2)) 0 var(--space-4); overflow: hidden; }
+.sunburst { position: absolute; left: 50%; top: 0; width: var(--sun-size); height: calc(var(--sun-size) / 2); transform: translateX(-50%); z-index: -1; }
+.sunburst line { stroke: var(--gold-dark); stroke-width: 1; }
+.eyebrow { font-size: var(--step--1); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--gold-light); }
+.portal h1 { font: var(--w-regular) var(--step-3)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--gold); margin: var(--space-2) 0; }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .portal h1 { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+.portal p { color: var(--muted); max-width: 44ch; margin: 0 auto; }
+.divider { display: flex; align-items: center; gap: var(--space-2); color: var(--gold); margin: var(--space-4) auto; max-width: 480px; }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: var(--line); border-bottom: var(--line); height: var(--rule-gap); }
+
+.spec { padding: var(--space-5) 0; border-top: var(--line); }
+.spec > header { text-align: center; margin-bottom: var(--space-4); }
+.spec h2 { font: var(--w-regular) var(--step-2)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--gold-light); }
+.spec header p { color: var(--muted); font-size: var(--step--1); margin-top: var(--space-1); }
+.states { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--cell-w), 1fr)); gap: var(--space-4) var(--space-3); justify-items: center; }
+.states--wide { grid-template-columns: repeat(auto-fit, minmax(min(var(--field-w), 100%), 1fr)); }
+.states + .states { margin-top: var(--space-4); }
+.state { display: grid; gap: var(--space-2); justify-items: center; }
+.state-label { font-size: var(--step--1); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted); }
+.state--full { width: 100%; }
+.row-label { grid-column: 1 / -1; font-size: var(--step--1); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--gold-light); }
+
+/* ---------- button ---------- */
+/* The notched shape is clipped on ::before only, so outlines and focus rings on the button itself are never cut off. */
+.btn {
+  --btn-bg: var(--gold); --btn-fg: var(--on-gold); --btn-rule: transparent; --btn-gap: transparent;
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: var(--control-h); min-width: var(--control-min-w); padding: 0 var(--space-3); white-space: nowrap;
+  font: var(--w-bold) var(--step--1)/1 var(--font-body); letter-spacing: var(--tracking-caps); text-transform: uppercase; text-decoration: none;
+  border: 0; background: none; cursor: pointer; color: var(--btn-fg);
+  transition: color var(--motion-fast);
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--btn-bg);
+  box-shadow: inset 0 0 0 var(--line-w) var(--btn-rule), inset 0 0 0 calc(var(--line-w) + var(--rule-gap)) var(--btn-gap), inset 0 0 0 calc(var(--line-w) * 2 + var(--rule-gap)) var(--btn-rule);
+  clip-path: polygon(var(--notch) 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, var(--notch) 100%, 0 calc(100% - var(--notch)), 0 var(--notch));
+  transition: background var(--motion-fast);
+}
+.btn--secondary { --btn-bg: var(--surface, var(--bg)); --btn-fg: var(--gold-light); --btn-rule: var(--gold); --btn-gap: var(--surface, var(--bg)); }
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--gold-light); min-width: 0; padding: 0 var(--space-1); }
+.btn--ghost::after { content: ""; position: absolute; left: var(--space-1); right: var(--space-1); bottom: var(--space-1); border-bottom: var(--line); }
+
+.btn:hover, .btn.is-hover { --btn-bg: var(--gold-light); }
+.btn--secondary:hover, .btn--secondary.is-hover { --btn-bg: var(--bg-alt); --btn-gap: var(--bg-alt); --btn-fg: var(--fg); }
+.btn--ghost:hover, .btn--ghost.is-hover { --btn-bg: transparent; --btn-fg: var(--fg); }
+.btn:active, .btn.is-active { --btn-bg: var(--bg-alt); --btn-fg: var(--gold-light); --btn-rule: var(--gold); --btn-gap: var(--bg-alt); }
+.btn--secondary:active, .btn--secondary.is-active { --btn-bg: var(--gold); --btn-gap: var(--gold); --btn-fg: var(--on-gold); }
+.btn--ghost:active, .btn--ghost.is-active { --btn-bg: transparent; --btn-rule: transparent; --btn-gap: transparent; --btn-fg: var(--gold); }
+.btn:focus-visible, .btn.is-focus { outline: var(--focus-w) solid var(--fg); outline-offset: var(--focus-gap); }
+
+.btn:disabled, .btn.is-disabled { cursor: not-allowed; --btn-bg: transparent; --btn-gap: transparent; --btn-fg: var(--disabled-fg); --btn-rule: var(--disabled-line); }
+.btn--ghost:disabled { --btn-rule: transparent; }
+.btn--ghost:disabled::after { border-color: var(--disabled-line); }
+
+.btn.is-loading { pointer-events: none; }
+.btn.is-loading .diamond { display: inline-block; animation: spin var(--spin) linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- text field ---------- */
+.field { display: grid; gap: var(--space-1); width: var(--field-w); max-width: 100%; text-align: left; }
+.field label { font-size: var(--step--1); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--gold-light); }
+.field input {
+  height: var(--control-h); padding: 0 var(--space-2); width: 100%;
+  font: var(--w-regular) var(--step-0) var(--font-body); color: var(--fg); background: var(--bg);
+  border: 0; border-bottom: var(--line); border-top: var(--line); border-radius: var(--radius);
+  transition: background var(--motion-fast);
+}
+.field input::placeholder { color: var(--muted); }
+.field input:hover, .field input.is-hover { background: var(--bg-alt); }
+.field input:focus-visible, .field input.is-focus { outline: var(--focus-w) solid var(--fg); outline-offset: var(--focus-gap); background: var(--bg-alt); }
+.field .hint { font-size: var(--step--1); color: var(--muted); }
+.field.is-error input { border-color: var(--error); }
+.field.is-error .hint { color: var(--error); }
+.field.is-error .hint::before { content: "◆ "; }
+.field input:disabled { color: var(--disabled-fg); border-color: var(--disabled-line); cursor: not-allowed; }
+.field:has(input:disabled) label { color: var(--disabled-fg); }
+
+/* ---------- reservation card ---------- */
+.ticket {
+  --cut: var(--notch-lg);
+  position: relative; width: var(--card-w); max-width: 100%; padding: var(--space-4) var(--space-3); text-align: center;
+  background: var(--bg-alt); color: var(--fg);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+}
+.ticket::before { content: ""; position: absolute; inset: var(--space-1); border: var(--line); outline: var(--line); outline-offset: calc(var(--rule-gap) * -1 - var(--line-w) * 2); pointer-events: none; }
+.ticket h3 { font: var(--w-regular) var(--step-1)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--gold-light); }
+.ticket .orn { color: var(--gold); margin: var(--space-2) 0; letter-spacing: var(--tracking-display); }
+.ticket dl { display: grid; grid-template-columns: auto auto; justify-content: center; gap: var(--space-1) var(--space-3); text-align: left; margin-bottom: var(--space-3); }
+.ticket dt { font-size: var(--step--1); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--gold-light); align-self: center; }
+.ticket dd { color: var(--fg); }
+.ticket .actions { display: flex; justify-content: center; gap: var(--space-2); flex-wrap: wrap; position: relative; }
+.ticket { --surface: var(--bg-alt); }
+.ticket.is-empty { color: var(--muted); }
+.ticket.is-empty p { max-width: 26ch; margin: 0 auto var(--space-3); }
+
+/* ---------- navbar ---------- */
+.nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-top: var(--line); border-bottom: var(--line); width: 100%; }
+.nav ul { display: flex; gap: var(--space-1); list-style: none; }
+.nav ul:last-child { justify-content: flex-end; }
+.nav a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--control-h); padding: 0 var(--space-2); color: var(--fg); text-decoration: none; font-size: var(--step--1); letter-spacing: var(--tracking-caps); text-transform: uppercase; border-bottom: var(--line-w) solid transparent; }
+.nav a:not(.btn):hover, .nav a.is-hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+.nav a:not(.btn):focus-visible, .nav a.is-focus { outline: var(--focus-w) solid var(--fg); outline-offset: var(--focus-gap); }
+.nav a[aria-current="page"] { color: var(--gold-light); }
+.nav a[aria-current="page"]::before { content: "◆"; margin-right: var(--space-1); color: var(--gold); }
+.nav a.mark { font: var(--w-regular) var(--step-2)/1 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; color: var(--gold); text-align: center; text-decoration: none; }
+.nav a.mark:focus-visible { outline: var(--focus-w) solid var(--fg); outline-offset: var(--focus-gap); }
+
+@media (max-width: 760px) {
+  .nav { grid-template-columns: 1fr; justify-items: center; }
+  .nav ul, .nav ul:last-child { justify-content: center; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .field input { transition: none; }
+  .btn.is-loading .diamond { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="portal">
+    <svg class="sunburst" viewBox="-100 -100 200 100" aria-hidden="true" id="sun"></svg>
+    <p class="eyebrow">Component specimen</p>
+    <h1>Meridian Room</h1>
+    <p>Buttons, fields, a reservation card and a navbar in the art deco style. Every state is shown side by side and works for real with mouse and keyboard.</p>
+    <div class="divider" aria-hidden="true">◆</div>
+  </header>
+
+  <main>
+    <section class="spec" aria-labelledby="s-btn">
+      <header><h2 id="s-btn">Buttons</h2><p>Primary, secondary and text. Classes: .btn, .btn--secondary, .btn--ghost</p></header>
+      <div class="states">
+        <p class="row-label">Primary</p>
+        <div class="state"><button class="btn" type="button">Reserve a table</button><span class="state-label">Default</span></div>
+        <div class="state"><button class="btn is-hover" type="button" tabindex="-1">Reserve a table</button><span class="state-label">Hover</span></div>
+        <div class="state"><button class="btn is-focus" type="button" tabindex="-1">Reserve a table</button><span class="state-label">Focus</span></div>
+        <div class="state"><button class="btn is-active" type="button" tabindex="-1">Reserve a table</button><span class="state-label">Active</span></div>
+        <div class="state"><button class="btn" type="button" disabled>Reserve a table</button><span class="state-label">Disabled</span></div>
+        <div class="state"><button class="btn is-loading" type="button" aria-busy="true" tabindex="-1"><span class="diamond" aria-hidden="true">◆</span>Reserving</button><span class="state-label">Loading</span></div>
+      </div>
+      <div class="states">
+        <p class="row-label">Secondary</p>
+        <div class="state"><button class="btn btn--secondary" type="button">View the menu</button><span class="state-label">Default</span></div>
+        <div class="state"><button class="btn btn--secondary is-hover" type="button" tabindex="-1">View the menu</button><span class="state-label">Hover</span></div>
+        <div class="state"><button class="btn btn--secondary is-focus" type="button" tabindex="-1">View the menu</button><span class="state-label">Focus</span></div>
+        <div class="state"><button class="btn btn--secondary is-active" type="button" tabindex="-1">View the menu</button><span class="state-label">Active</span></div>
+        <div class="state"><button class="btn btn--secondary" type="button" disabled>View the menu</button><span class="state-label">Disabled</span></div>
+      </div>
+      <div class="states">
+        <p class="row-label">Text</p>
+        <div class="state"><a class="btn btn--ghost" href="#s-card">Private events</a><span class="state-label">Default</span></div>
+        <div class="state"><a class="btn btn--ghost is-hover" href="#s-card" tabindex="-1">Private events</a><span class="state-label">Hover</span></div>
+        <div class="state"><a class="btn btn--ghost is-focus" href="#s-card" tabindex="-1">Private events</a><span class="state-label">Focus</span></div>
+        <div class="state"><a class="btn btn--ghost is-active" href="#s-card" tabindex="-1">Private events</a><span class="state-label">Active</span></div>
+        <div class="state"><button class="btn btn--ghost" type="button" disabled>Private events</button><span class="state-label">Disabled</span></div>
+      </div>
+    </section>
+
+    <section class="spec" aria-labelledby="s-field">
+      <header><h2 id="s-field">Text field</h2><p>Class: .field, with .is-error on the wrapper</p></header>
+      <div class="states states--wide">
+        <div class="state"><div class="field"><label for="f1">Name on booking</label><input id="f1" type="text" placeholder="Your full name" autocomplete="name"><span class="hint">As it should read at the door</span></div><span class="state-label">Default</span></div>
+        <div class="state"><div class="field"><label for="f2">Name on booking</label><input id="f2" class="is-hover" type="text" placeholder="Your full name" tabindex="-1"><span class="hint">As it should read at the door</span></div><span class="state-label">Hover</span></div>
+        <div class="state"><div class="field"><label for="f3">Name on booking</label><input id="f3" class="is-focus" type="text" value="Jordan Ree" tabindex="-1"><span class="hint">As it should read at the door</span></div><span class="state-label">Focus</span></div>
+        <div class="state"><div class="field is-error"><label for="f4">Email</label><input id="f4" type="email" value="ada@" aria-invalid="true" aria-describedby="f4-hint" tabindex="-1"><span class="hint" id="f4-hint">Enter a full email address</span></div><span class="state-label">Error</span></div>
+        <div class="state"><div class="field"><label for="f5">Name on booking</label><input id="f5" type="text" placeholder="Your full name" disabled><span class="hint">Locked once confirmed</span></div><span class="state-label">Disabled</span></div>
+      </div>
+    </section>
+
+    <section class="spec" aria-labelledby="s-card">
+      <header><h2 id="s-card">Reservation card</h2><p>Class: .ticket, with .is-empty for no booking</p></header>
+      <div class="states">
+        <div class="state">
+          <article class="ticket" aria-labelledby="t1">
+            <h3 id="t1">Your table</h3>
+            <div class="orn" aria-hidden="true">━ ◆ ━</div>
+            <dl><dt>Guests</dt><dd>Two</dd><dt>When</dt><dd>[date], 8:30 pm</dd><dt>Seating</dt><dd>Booth, by the band</dd></dl>
+            <div class="actions"><a class="btn btn--secondary" href="#s-field">Change</a><a class="btn btn--ghost" href="#s-card">Cancel</a></div>
+          </article>
+          <span class="state-label">Booked</span>
+        </div>
+        <div class="state">
+          <article class="ticket is-empty" aria-labelledby="t2">
+            <h3 id="t2">No table yet</h3>
+            <div class="orn" aria-hidden="true">━ ◆ ━</div>
+            <p>Book a table and the details will appear here.</p>
+            <div class="actions"><a class="btn" href="#s-btn">Reserve a table</a></div>
+          </article>
+          <span class="state-label">Empty</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec" aria-labelledby="s-nav">
+      <header><h2 id="s-nav">Navbar</h2><p>Class: .nav. Current page gets aria-current and a diamond.</p></header>
+      <div class="states">
+        <div class="state state--full">
+          <nav class="nav" aria-label="Example">
+            <ul><li><a href="#s-nav" aria-current="page">Dine</a></li><li><a href="#s-nav" class="is-hover" tabindex="-1">Drinks</a></li><li><a href="#s-nav" class="is-focus" tabindex="-1">Music</a></li></ul>
+            <a class="mark" href="#s-nav">Meridian</a>
+            <ul><li><a href="#s-nav">Private events</a></li><li><a class="btn" href="#s-btn">Reserve</a></li></ul>
+          </nav>
+          <span class="state-label">Current · Hover · Focus, left to right</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  // sunburst rays, built once; decorative
+  const sun = document.getElementById('sun');
+  for (let i = 1; i < 24; i++) {  // upper half only, so no ray crosses the text below
+    const a = Math.PI + (i / 24) * Math.PI, l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (Math.cos(a) * 14).toFixed(2)); l.setAttribute('y1', (Math.sin(a) * 14).toFixed(2));
+    l.setAttribute('x2', (Math.cos(a) * 100).toFixed(2)); l.setAttribute('y2', (Math.sin(a) * 100).toFixed(2));
+    sun.appendChild(l);
+  }
+</script>
+</body>
+</html>

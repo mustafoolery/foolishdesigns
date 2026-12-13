@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>homelab status: retro terminal dashboard (sample data)</title>
+<!-- composition: modular grid; runner-up F-pattern; focal 13%,13% (services-up tile with the one failing service) -->
+<!-- prompt: /dashboard retro-terminal status board for my homelab: what's down, latency today, disk space, recent errors -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f0a;
+  --fg: #33ff66;
+  --dim: #1f9c3f;
+  --bright: #b6ffc8;
+  --warn: #ff5f56;
+  --on-fg: #0a0f0a;
+  --font: "IBM Plex Mono", "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  --step--1: 0.875rem; --step-0: 1rem; --step-1: 1.25rem; --step-2: 2rem;
+  --w-bold: 600;
+  --line: 1.5;
+  --gap: 2ch; --pad-x: 2ch; --pad-y: 0.75rem; --row-gap: 1rem;
+  --rule: 1px solid var(--dim);
+  --glow: 0 0 2px currentColor, 0 0 8px rgba(51,255,102,0.35);
+  --scanlines: repeating-linear-gradient(to bottom, rgba(0,0,0,0.25) 0 1px, transparent 1px 3px);
+  --vignette: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.45) 100%);
+  --blocks: repeating-linear-gradient(to right, var(--fg) 0 0.8ch, transparent 0.8ch 1ch);
+  --blocks-empty: repeating-linear-gradient(to right, var(--dim) 0 0.8ch, transparent 0.8ch 1ch);
+  --bar-h: 1em;
+  --radius: 0;
+  --motion: 1s;
+  --max: 180ch;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--fg); font: var(--step-0)/var(--line) var(--font); font-variant-numeric: tabular-nums; }
+body { min-height: 100vh; padding: var(--row-gap) var(--pad-x) 4rem; }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: var(--scanlines), var(--vignette); z-index: 10; }
+.glow { text-shadow: var(--glow); }
+.dim { color: var(--dim); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a { color: var(--fg); }
+a:focus-visible, button:focus-visible, summary:focus-visible, .pane:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+
+.top { max-width: var(--max); margin: 0 auto var(--row-gap); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--gap); }
+.top h1 { font-size: var(--step-0); font-weight: var(--w-bold); }
+.cursor { display: inline-block; animation: blink var(--motion) steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.tag { background: var(--fg); color: var(--on-fg); padding: 0 1ch; font-weight: var(--w-bold); }
+
+.grid { max-width: var(--max); margin: 0 auto; display: grid; gap: var(--row-gap) var(--gap); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pane { position: relative; border: var(--rule); border-radius: var(--radius); padding: calc(var(--pad-y) + 0.25rem) var(--pad-x) var(--pad-y); min-width: 0; }
+.pane > h2 { position: absolute; top: -0.75em; left: 1ch; background: var(--bg); padding: 0 1ch; font-size: var(--step-0); font-weight: var(--w-bold); line-height: var(--line); }
+.pane > h2 .key { color: var(--bright); }
+.span-2 { grid-column: span 2; } .span-3 { grid-column: span 3; } .span-4 { grid-column: 1 / -1; }
+
+.kpi { display: grid; gap: 0.25rem; }
+.kpi .label { color: var(--dim); font-size: var(--step--1); text-transform: uppercase; }
+.kpi .value { font-size: var(--step-2); font-weight: var(--w-bold); line-height: 1.1; }
+.kpi .note { font-size: var(--step--1); }
+.kpi--alert { border-color: var(--warn); }
+.kpi--alert .value, .warn { color: var(--warn); }
+
+figure { display: grid; gap: 0.5rem; }
+figcaption { font-size: var(--step--1); }
+svg.chart { width: 100%; min-width: 560px;  /* SVG text shrinks with the viewBox; below this it gets unreadable */
+  height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--dim); font: var(--step--1) var(--font); }
+.chart .lbl { fill: var(--fg); }
+.chart .axis { stroke: var(--dim); stroke-width: 1; }
+.chart .grid-l { stroke: var(--dim); stroke-width: 1; stroke-dasharray: 2 6; }
+.chart .p50 { fill: none; stroke: var(--fg); stroke-width: 2; }
+.chart .p95 { fill: none; stroke: var(--bright); stroke-width: 2; stroke-dasharray: 8 5; }
+.chart .mark { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .mark-t { fill: var(--warn); }
+
+table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+th, td { padding: 0.125rem 1ch; text-align: left; white-space: nowrap; }
+thead th { color: var(--dim); font-weight: 400; border-bottom: var(--rule); }
+td.num, th.num { text-align: right; }
+tbody tr:hover { background: var(--fg); color: var(--on-fg); }
+tbody tr:hover .warn { color: var(--on-fg); }
+
+details { margin-top: 0.5rem; font-size: var(--step--1); }
+summary { cursor: pointer; color: var(--dim); }
+summary:hover { color: var(--fg); }
+details table { margin-top: 0.5rem; }
+details td { text-align: right; }
+
+.disk { display: grid; gap: 0.75rem; list-style: none; }
+.disk li { display: grid; grid-template-columns: 9ch 1fr 5ch; gap: 1ch; align-items: center; font-size: var(--step--1); }
+.disk .bar { height: var(--bar-h); background: var(--blocks-empty) center / 100% 30% no-repeat; }  /* empty = thin, used = full height: not brightness alone */
+.disk .bar i { display: block; height: 100%; background: var(--blocks); }
+.disk .pct { text-align: right; }
+.disk .free { grid-column: 2 / -1; color: var(--dim); margin-top: -0.5rem; }
+
+.log { list-style: none; font-size: var(--step--1); display: grid; gap: 0.125rem; overflow-x: auto; }
+.scroll { overflow-x: auto; }
+.scroll:focus-visible { outline: 2px solid var(--bright); }
+.log li { white-space: pre; }
+
+.status { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--fg); color: var(--on-fg); padding: 0.25rem var(--pad-x); display: flex; flex-wrap: wrap; gap: 0 3ch; font-size: var(--step--1); }
+.status b { font-weight: var(--w-bold); }
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-3, .span-4 { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .span-2 { grid-column: auto; }
+  .status .opt { display: none; }
+}
+@media (prefers-reduced-motion: reduce), (prefers-contrast: more) {
+  .cursor { animation: none; }
+  .glow { text-shadow: none; }
+  body::after { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="glow">homelab@status:~$ watch -n 30 status<span class="cursor" aria-hidden="true">▋</span></h1>
+  <p><span class="tag">SAMPLE DATA</span> <span class="dim">last 24h · updated 14:32</span></p>
+</header>
+
+<main class="grid">
+  <!-- Q1: is everything up right now? -->
+  <section class="pane kpi kpi--alert" id="p1" tabindex="-1" aria-labelledby="k1">
+    <h2 id="k1"><span class="key">[1]</span> services</h2>
+    <span class="label">up right now</span>
+    <span class="value glow">11/12</span>
+    <span class="note warn">[FAIL] backup-sync down 41m</span>
+  </section>
+  <section class="pane kpi" aria-labelledby="k2">
+    <h2 id="k2">uptime</h2>
+    <span class="label">all services, 30 days</span>
+    <span class="value glow">99.82%</span>
+    <span class="note dim">target 99.5%</span>
+  </section>
+  <section class="pane kpi" aria-labelledby="k3">
+    <h2 id="k3">latency</h2>
+    <span class="label">p95, last 24h</span>
+    <span class="value glow">128 ms</span>
+    <span class="note dim">peak at 04:00 (backup window)</span>
+  </section>
+  <section class="pane kpi" aria-labelledby="k4">
+    <h2 id="k4">disk</h2>
+    <span class="label">fullest volume</span>
+    <span class="value glow">87%</span>
+    <span class="note dim">/media · 520 GB free</span>
+  </section>
+
+  <!-- Q2: how did latency move today? -->
+  <section class="pane span-3" id="p2" tabindex="-1" aria-labelledby="h2">
+    <h2 id="h2"><span class="key">[2]</span> response time, last 24h</h2>
+    <figure>
+      <div class="scroll" tabindex="0" role="region" aria-label="Latency chart, scrolls sideways on small screens">
+      <svg class="chart" viewBox="0 0 780 232" role="img" aria-labelledby="chart-cap">
+        <g aria-hidden="true">
+          <line class="grid-l" x1="56" x2="700" y1="151" y2="151"/><line class="grid-l" x1="56" x2="700" y1="106" y2="106"/><line class="grid-l" x1="56" x2="700" y1="61" y2="61"/><line class="grid-l" x1="56" x2="700" y1="16" y2="16"/>
+          <line class="axis" x1="56" x2="700" y1="196" y2="196"/><line class="axis" x1="56" x2="56" y1="16" y2="196"/>
+          <text x="48" y="200" text-anchor="end">0</text><text x="48" y="155" text-anchor="end">40</text><text x="48" y="110" text-anchor="end">80</text><text x="48" y="65" text-anchor="end">120</text><text x="48" y="20" text-anchor="end">160</text>
+          <text x="0" y="8">ms</text>
+          <text x="56" y="218" text-anchor="middle">00:00</text><text x="224" y="218" text-anchor="middle">06:00</text><text x="392" y="218" text-anchor="middle">12:00</text><text x="560" y="218" text-anchor="middle">18:00</text><text x="700" y="218" text-anchor="middle">23:00</text>
+          <line class="mark" x1="168" x2="168" y1="16" y2="196"/><text class="mark-t" x="176" y="32">backup</text>
+          <polyline class="p95" points="56.0,127.4 84.0,130.8 112.0,131.9 140.0,88.0 168.0,52.0 196.0,112.8 224.0,117.2 252.0,97.0 280.0,79.0 308.0,70.0 336.0,63.2 364.0,73.4 392.0,81.2 420.0,74.5 448.0,59.9 476.0,54.2 504.0,66.6 532.0,84.6 560.0,99.2 588.0,106.0 616.0,115.0 644.0,119.5 672.0,121.8 700.0,125.1"/>
+          <polyline class="p50" points="56.0,171.2 84.0,172.4 112.0,173.5 140.0,174.6 168.0,175.8 196.0,174.6 224.0,169.0 252.0,161.1 280.0,155.5 308.0,153.2 336.0,151.0 364.0,154.4 392.0,156.6 420.0,155.5 448.0,152.1 476.0,149.9 504.0,153.2 532.0,157.8 560.0,162.2 588.0,164.5 616.0,166.8 644.0,167.9 672.0,169.0 700.0,170.1"/>
+          <text class="lbl" x="710" y="129">p95</text>
+          <text class="lbl" x="710" y="174">p50</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption id="chart-cap">Median (p50, solid) stayed between 18 and 41 ms. The slowest 5% (p95, dashed) peaked at 128 ms at 04:00, during the nightly backup. Sample data.</figcaption>
+    </figure>
+    <details>
+      <summary>&gt; show data table</summary>
+      <table>
+        <caption class="sr-only">Hourly response time in milliseconds, sample data</caption>
+        <thead><tr><th scope="col">hour</th><th scope="col" class="num">p50 ms</th><th scope="col" class="num">p95 ms</th></tr></thead>
+        <tbody><tr><th scope="row">00:00</th><td>22</td><td>61</td></tr><tr><th scope="row">01:00</th><td>21</td><td>58</td></tr><tr><th scope="row">02:00</th><td>20</td><td>57</td></tr><tr><th scope="row">03:00</th><td>19</td><td>96</td></tr><tr><th scope="row">04:00</th><td>18</td><td>128</td></tr><tr><th scope="row">05:00</th><td>19</td><td>74</td></tr><tr><th scope="row">06:00</th><td>24</td><td>70</td></tr><tr><th scope="row">07:00</th><td>31</td><td>88</td></tr><tr><th scope="row">08:00</th><td>36</td><td>104</td></tr><tr><th scope="row">09:00</th><td>38</td><td>112</td></tr><tr><th scope="row">10:00</th><td>40</td><td>118</td></tr><tr><th scope="row">11:00</th><td>37</td><td>109</td></tr><tr><th scope="row">12:00</th><td>35</td><td>102</td></tr><tr><th scope="row">13:00</th><td>36</td><td>108</td></tr><tr><th scope="row">14:00</th><td>39</td><td>121</td></tr><tr><th scope="row">15:00</th><td>41</td><td>126</td></tr><tr><th scope="row">16:00</th><td>38</td><td>115</td></tr><tr><th scope="row">17:00</th><td>34</td><td>99</td></tr><tr><th scope="row">18:00</th><td>30</td><td>86</td></tr><tr><th scope="row">19:00</th><td>28</td><td>80</td></tr><tr><th scope="row">20:00</th><td>26</td><td>72</td></tr><tr><th scope="row">21:00</th><td>25</td><td>68</td></tr><tr><th scope="row">22:00</th><td>24</td><td>66</td></tr><tr><th scope="row">23:00</th><td>23</td><td>63</td></tr></tbody>
+      </table>
+    </details>
+  </section>
+
+  <!-- Q4: where is disk running out? -->
+  <section class="pane" id="p4" tabindex="-1" aria-labelledby="h4">
+    <h2 id="h4"><span class="key">[4]</span> disk</h2>
+    <ul class="disk">
+      <li><span>/</span><span class="bar" role="img" aria-label="42 percent used"><i style="width:42%"></i></span><span class="pct">42%</span><span class="free">137 GB free</span></li>
+      <li><span>/tank</span><span class="bar" role="img" aria-label="71 percent used"><i style="width:71%"></i></span><span class="pct">71%</span><span class="free">2.3 TB free</span></li>
+      <li><span>/media</span><span class="bar" role="img" aria-label="87 percent used"><i style="width:87%"></i></span><span class="pct">87%</span><span class="free">520 GB free</span></li>
+      <li><span>/backup</span><span class="bar" role="img" aria-label="58 percent used"><i style="width:58%"></i></span><span class="pct">58%</span><span class="free">1.7 TB free</span></li>
+    </ul>
+  </section>
+
+  <!-- Q3: which service is failing, and how are the rest? -->
+  <section class="pane span-2" id="p3" tabindex="-1" aria-labelledby="h3">
+    <h2 id="h3"><span class="key">[3]</span> services</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Service table, scrolls sideways on small screens">
+    <table>
+      <caption class="sr-only">Service status, sample data</caption>
+      <thead><tr><th scope="col">state</th><th scope="col">service</th><th scope="col" class="num">uptime 30d</th><th scope="col" class="num">p95 ms</th><th scope="col" class="num">errors 24h</th></tr></thead>
+      <tbody>
+        <tr><td class="warn">[FAIL]</td><td class="warn">backup-sync</td><td class="num">97.41%</td><td class="num">n/a</td><td class="num warn">38</td></tr>
+        <tr><td>[ OK ]</td><td>reverse-proxy</td><td class="num">99.99%</td><td class="num">12</td><td class="num">0</td></tr>
+        <tr><td>[ OK ]</td><td>media-server</td><td class="num">99.93%</td><td class="num">118</td><td class="num">2</td></tr>
+        <tr><td>[ OK ]</td><td>photo-library</td><td class="num">99.90%</td><td class="num">96</td><td class="num">1</td></tr>
+        <tr><td>[ OK ]</td><td>dns</td><td class="num">100.00%</td><td class="num">4</td><td class="num">0</td></tr>
+        <tr><td>[ OK ]</td><td>home-automation</td><td class="num">99.87%</td><td class="num">58</td><td class="num">0</td></tr>
+        <tr><td>[ OK ]</td><td>password-vault</td><td class="num">99.98%</td><td class="num">33</td><td class="num">0</td></tr>
+        <tr><td class="dim">+5</td><td class="dim">more, all ok</td><td class="num dim">&ge;99.80%</td><td class="num dim">&lt;90</td><td class="num dim">0</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- Q5: what went wrong recently? -->
+  <section class="pane span-2" id="p5" tabindex="-1" aria-labelledby="h5">
+    <h2 id="h5"><span class="key">[5]</span> tail -n 6 errors.log</h2>
+    <ol class="log">
+      <li><span class="dim">14:31:58</span> <span class="warn">ERR </span> backup-sync  remote unreachable, retry 9/10</li>
+      <li><span class="dim">14:21:58</span> <span class="warn">ERR </span> backup-sync  remote unreachable, retry 8/10</li>
+      <li><span class="dim">13:51:02</span> <span class="warn">ERR </span> backup-sync  auth token expired</li>
+      <li><span class="dim">11:07:44</span> WARN media-server  transcode queue &gt; 4</li>
+      <li><span class="dim">04:02:10</span> WARN photo-library  slow index scan (41 s)</li>
+      <li><span class="dim">04:00:00</span> INFO backup-sync  nightly run started</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="status" aria-label="Keyboard shortcuts">
+  <span><b>[NORMAL]</b></span>
+  <span class="opt">1 services</span><span class="opt">2 latency</span><span class="opt">3 table</span><span class="opt">4 disk</span><span class="opt">5 log</span>
+  <span class="opt">~/homelab</span><span>sample data · 14:32</span>
+</footer>
+
+<script>
+  // number keys jump to panes, like a terminal menu
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    const pane = document.getElementById('p' + e.key);
+    if (pane) { pane.focus(); pane.scrollIntoView({ block: 'nearest' }); }
+  });
+</script>
+</body>
+</html>
