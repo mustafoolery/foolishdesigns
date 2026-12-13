@@ -1,6 +1,6 @@
 ---
 name: foolishdesigns
-description: Design websites, posters, apps, dashboards, social posts or UI in a named style (brutalist, swiss, bauhaus, y2k, cyberpunk...). Use for /foolishdesigns, /poster, /website or "make it look <style>".
+description: Design websites, posters, apps, dashboards, social posts or UI in a named style (brutalist, swiss, bauhaus, y2k, cyberpunk...). Use for /foolishdesigns, /poster, /website or "make it look brutalist".
 ---
 
 # foolishdesigns
