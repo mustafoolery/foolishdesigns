@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Mic — Kettle Coffee, 19 December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --fg: #232220;
+    --muted: #6e6a63;
+    --line: #e3e0da;
+    --accent: #5a6b5d;
+    --page: #dcd9d3;
+    --font: "Hanken Grotesk", "Helvetica Neue", system-ui, sans-serif;
+    --w-light: 300; --w-medium: 500;
+    --label: 22px; --value: 44px; --title: 260px;
+    --tracking-label: 0.08em;
+    --axis: 128px;   /* single left alignment axis */
+    --hair: 2px;
+  }
+  @page { size: 1200px 1800px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--page);
+    display: grid; place-items: center;
+    overflow: hidden;
+    font-family: var(--font);
+    color: var(--fg);
+  }
+  .poster {
+    width: 1200px; height: 1800px;
+    overflow: hidden; position: relative;
+    background: var(--bg);
+    transform-origin: center;
+    flex: none;
+  }
+  /* focal device: mic stand hairline + head */
+  .stand {
+    position: absolute; left: var(--axis); top: 0;
+    width: var(--hair); height: 520px;
+    background: var(--fg);
+  }
+  .head {
+    position: absolute; left: calc(var(--axis) - 23px); top: 520px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .label {
+    font-size: var(--label); font-weight: var(--w-medium);
+    letter-spacing: var(--tracking-label); text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    position: absolute; left: calc(var(--axis) - 14px); top: 640px;
+    font-size: var(--title); font-weight: var(--w-light);
+    line-height: 0.9; letter-spacing: -0.04em;
+  }
+  dl {
+    position: absolute; left: var(--axis); right: var(--axis); top: 1220px;
+    border-top: var(--hair) solid var(--line);
+  }
+  .row {
+    display: grid; grid-template-columns: 240px 1fr; align-items: baseline;
+    padding: 28px 0;
+    border-bottom: var(--hair) solid var(--line);
+  }
+  dd { font-size: var(--value); font-weight: var(--w-light); }
+  @media print {
+    body { background: none; display: block; }
+    .poster { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="poster" aria-label="Open mic night poster">
+    <div class="stand" aria-hidden="true"></div>
+    <div class="head" aria-hidden="true"></div>
+
+    <h1>Open<br>Mic</h1>
+
+    <dl>
+      <div class="row"><dt class="label">When</dt><dd>19 December, 8 pm</dd></div>
+      <div class="row"><dt class="label">Where</dt><dd>Kettle Coffee</dd></div>
+      <div class="row"><dt class="label">Entry</dt><dd>Free</dd></div>
+      <div class="row"><dt class="label">Sign up</dt><dd>At the bar from 7:30 pm</dd></div>
+    </dl>
+  </main>
+<script>
+  // Preview scaling only; ?export renders the artboard at 1:1.
+  if (!location.search.includes('export')) {
+    const p = document.querySelector('.poster');
+    const fit = () => p.style.transform = `scale(${Math.min(innerWidth / 1200, innerHeight / 1800) * 0.94})`;
+    addEventListener('resize', fit); fit();
+  }
+</script>
+</body>
+</html>

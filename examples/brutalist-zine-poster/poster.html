@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPER CUTS Nº3 — Zine Launch — Hollow Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --accent: #ff0000;           /* raw red: background blocks only, black text on top */
+    --page: #e5e5e5;             /* neutral preview surround (style --muted) */
+    --font-display: "Archivo Black", "Arial Black", sans-serif;
+    --font-body: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+    --w: 1200px;
+    --h: 1800px;
+    --pad: 48px;
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-6: 48px; --space-12: 96px;
+    --border: 2px solid var(--fg);
+    --border-heavy: 8px solid var(--fg);
+    --t-meta: 22px;
+    --t-label: 22px;
+    --t-cell: 64px;
+    --t-program: 44px;
+    --t-title: 384px;
+    --t-issue: 300px;
+    --cut-shift: 40px;
+    --radius: 0;
+  }
+
+  @page { size: 1200px 1800px; margin: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: var(--radius); }
+
+  html, body { background: var(--page); }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  body.export { display: block; overflow: visible; background: var(--bg); }
+
+  ::selection { background: var(--accent); color: var(--fg); }
+
+  .poster {
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    position: relative;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    display: grid;
+    grid-template-rows: auto 1fr auto auto auto;
+    grid-template-columns: minmax(0, 1fr);
+    transform-origin: center center;
+  }
+
+  /* 1 — metadata bar */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: var(--border);
+    font-size: var(--t-meta);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .meta span { padding: var(--space-2) var(--space-3); border-right: var(--border); }
+  .meta span:last-child { border-right: 0; text-align: right; }
+
+  /* 2 — giant word hero */
+  .hero {
+    position: relative;
+    border-bottom: var(--border-heavy);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--t-title);
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    padding-left: calc(var(--pad) - 20px);
+    padding-top: 64px;
+    white-space: nowrap;
+  }
+  .title .line { display: block; }
+  .title .paper { margin-left: -6px; }
+  /* the cut: CUTS is rendered twice (aria-hidden), each clipped to one side of a diagonal blade,
+     the upper half knocked sideways */
+  .cutword { position: relative; display: block; margin-top: 8px; }
+  .cutword .real { visibility: hidden; display: block; }
+  .cutword .half {
+    position: absolute; inset: 0;
+    display: block;
+  }
+  .cutword .top { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 62%); transform: translate(var(--cut-shift), -10px); }
+  .cutword .bot { clip-path: polygon(0 62%, 100% 34%, 100% 100%, 0 100%); }
+  .blade {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .blade line { stroke: var(--fg); stroke-width: 4; stroke-dasharray: 14 10; vector-effect: non-scaling-stroke; }
+
+  .stamp {
+    position: absolute;
+    bottom: var(--space-6);
+    right: var(--pad);
+    font-size: var(--t-meta);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.35;
+    background: var(--bg);
+    border: var(--border);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  /* 3 — red block */
+  .issue {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--border-heavy);
+  }
+  .issue .no {
+    background: var(--accent);
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: var(--t-issue);
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    padding: var(--space-3) var(--space-3) var(--space-2);
+    border-right: var(--border-heavy);
+    overflow: hidden;
+  }
+  .issue .no small { font-size: 0.42em; letter-spacing: -0.02em; vertical-align: top; }
+  .issue .what {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-3) var(--pad) var(--space-3) var(--space-3);
+  }
+  .issue .what h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 92px;
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .issue .what p {
+    font-size: var(--t-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* 4 — index table */
+  .facts {
+    width: 100%;
+    border-collapse: collapse;
+    text-transform: uppercase;
+  }
+  .facts th, .facts td { border-bottom: var(--border); text-align: left; vertical-align: baseline; }
+  .facts th {
+    width: 240px;
+    font-size: var(--t-label);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: var(--space-3) var(--space-3);
+    border-right: var(--border);
+  }
+  .facts td {
+    font-family: var(--font-display);
+    font-size: var(--t-cell);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    padding: var(--space-2) var(--pad) var(--space-2) var(--space-3);
+  }
+  .facts td .arrow { float: right; }
+
+  /* 5 — program line */
+  .program {
+    background: var(--fg);
+    color: var(--bg);
+    font-size: var(--t-program);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    padding: var(--space-3) var(--pad) var(--space-3) var(--space-3);
+    line-height: 1.1;
+  }
+
+  /* 6 — tear-off strip */
+  .tear {
+    border-top: 4px dashed var(--fg);
+    margin-top: var(--space-3);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-2) var(--pad) var(--space-3) var(--space-3);
+    font-size: var(--t-meta);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    position: relative;
+  }
+  .tear .scissors {
+    position: absolute;
+    top: -26px;
+    left: var(--space-12);
+    background: var(--bg);
+    font-size: 40px;
+    line-height: 1;
+    padding: 0 var(--space-1);
+  }
+  .tear .mid { text-align: center; }
+
+  body.export .poster { transform: none !important; }
+
+  @media print {
+    html, body { background: var(--bg); }
+    body { display: block; }
+    .poster { transform: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="poster" id="poster">
+
+  <header class="meta">
+    <span>Zine launch</span>
+    <span>Issue 03</span>
+    <span>Risograph</span>
+    <span>2027</span>
+  </header>
+
+  <section class="hero">
+    <h1 class="title">
+      <span class="line paper">Paper</span>
+      <span class="cutword">
+        <span class="real">Cuts</span>
+        <span class="half top" aria-hidden="true">Cuts</span>
+        <span class="half bot" aria-hidden="true">Cuts</span>
+        <svg class="blade" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="-20" y1="67.6" x2="130" y2="25.6"/></svg>
+      </span>
+    </h1>
+    <p class="stamp">Live readings<br>+ prints<br>■ ■ ■</p>
+  </section>
+
+  <section class="issue">
+    <div class="no" aria-label="Number 3">Nº<span>3</span></div>
+    <div class="what">
+      <h2>Launch<br>Party</h2>
+      <p>A night of paper, ink &amp; words ※</p>
+    </div>
+  </section>
+
+  <section>
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">Date</th><td>Jan 08 2027</td></tr>
+        <tr><th scope="row">Doors</th><td>7:00 PM</td></tr>
+        <tr><th scope="row">Where</th><td>Hollow Records <span class="arrow" aria-hidden="true">→</span></td></tr>
+        <tr><th scope="row">Entry</th><td>$5</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p class="program">Live readings + risograph prints for sale</p>
+    <div class="tear">
+      <span class="scissors" aria-hidden="true">✂</span>
+      <span>Paper Cuts Nº3</span>
+      <span class="mid">— — cut here — —</span>
+      <span>Hollow Records / 7PM / $5</span>
+    </div>
+  </footer>
+
+</main>
+<script>
+  (function () {
+    var exporting = location.search.indexOf('export') !== -1;
+    var poster = document.getElementById('poster');
+    if (exporting) { document.body.classList.add('export'); return; }
+    function fit() {
+      var s = Math.min(window.innerWidth / 1200, window.innerHeight / 1800) * 0.96;
+      poster.style.transform = 'scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

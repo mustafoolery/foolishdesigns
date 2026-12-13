@@ -1,0 +1,6 @@
+- "Espresso Coffee" by Blake Verdoorn is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. | CC0 1.0
+- "Barista Pourover" by Burst is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. | CC0 1.0
+- "Free latte art photo" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. | CC0 1.0
+- "Croissants Pastries" by JESHOOTS.com is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. | CC0 1.0
+- "Patio Furniture" by Jay Mantri is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. | CC0 1.0
+- "Places Restaurant" by Roman Bozhko is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. | CC0 1.0

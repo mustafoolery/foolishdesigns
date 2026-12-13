@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreis Coffee: espresso, pour overs &amp; pastries on East 6th, Austin</title>
+<meta name="description" content="Kreis Coffee on East 6th Street in Austin. Espresso, pour overs and fresh pastries, with a big sunny patio. Open every day, 7am to 3pm.">
+<meta property="og:title" content="Kreis Coffee: East 6th St, Austin">
+<meta property="og:description" content="Espresso, pour overs, fresh pastries and a big sunny patio. Open every day, 7am–3pm.">
+<meta property="og:image" content="assets/openverse-3065fc8e-51c4-4841-9cf4-67342489ea3c.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f1ece1;
+  --fg: #111111;
+  --red: #d42a20;
+  --yellow: #f4c20d;
+  --blue: #1f4e9c;
+  --white: #ffffff;
+  --accent: var(--red);
+  --font-display: "Josefin Sans", "Futura", "Century Gothic", sans-serif;
+  --font-body: "Jost", "Futura", system-ui, sans-serif;
+  --w-display: 700;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-05: 1.25rem;
+  --step-1: 1.5rem;
+  --step-2: 3rem;
+  --step-3: clamp(4rem, 12vw, 10rem);
+  --step-4: clamp(6rem, 24vw, 18rem);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px;
+  --rule: 6px;
+  --rule-thin: 3px;
+  --radius: 0;
+  --angle: -15deg;
+  --maxw: 1320px;
+  --motion: 300ms cubic-bezier(.6,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  text-transform: lowercase;
+  line-height: .9;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+p { margin: 0 0 var(--s2); }
+:focus-visible { outline: var(--rule-thin) solid var(--blue); outline-offset: 3px; }
+.skip {
+  position: absolute; left: var(--s2); top: -100px;
+  background: var(--fg); color: var(--bg); padding: var(--s1) var(--s2); z-index: 10;
+}
+.skip:focus { top: var(--s2); }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s3); }
+
+/* photos: grayscale, Bauhaus-era print feel; colour comes from the shapes */
+.photo img { filter: grayscale(1) contrast(1.15); width: 100%; height: 100%; object-fit: cover; }
+.photo--tint { background: var(--yellow); }
+.photo--tint img { mix-blend-mode: multiply; }
+.photo--tint-blue { background: var(--blue); }
+.photo--tint-blue img { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.35) brightness(1.1); }
+
+/* ---------- header ---------- */
+.site-header { border-bottom: var(--rule) solid var(--fg); }
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s2); padding-top: var(--s2); padding-bottom: var(--s2);
+}
+.logo {
+  display: flex; align-items: center; gap: var(--s1);
+  font-family: var(--font-display); font-weight: var(--w-display);
+  font-size: var(--step-1); text-decoration: none; text-transform: lowercase;
+}
+.logo-mark { width: 28px; height: 28px; flex: none; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s2); }
+.site-nav a {
+  font-weight: 600; text-decoration: none; text-transform: lowercase;
+  padding: var(--s1) 0; border-bottom: var(--rule-thin) solid transparent;
+  transition: border-color var(--motion);
+}
+.site-nav a:hover, .site-nav a:focus-visible { border-color: var(--red); }
+
+/* ---------- hero: constructivist poster ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: var(--rule) solid var(--fg); }
+.hero .wrap {
+  display: grid; grid-template-columns: 1fr; gap: var(--s4);
+  padding-top: var(--s4); padding-bottom: var(--s5); position: relative;
+}
+.hero-art { position: relative; aspect-ratio: 1; width: min(100%, 560px); justify-self: end; }
+.hero-circle {
+  position: absolute; inset: 6%; border-radius: 50%; overflow: hidden;
+  background: var(--blue); z-index: 2;
+  animation: roll 900ms cubic-bezier(.6,0,.2,1) both;
+}
+.hero-square { position: absolute; right: 0; top: 0; width: 38%; height: 38%; background: var(--fg); z-index: 1; }
+.hero-tri {
+  position: absolute; left: -2%; bottom: 0; width: 42%; aspect-ratio: 1;
+  background: var(--yellow); clip-path: polygon(0 100%, 50% 0, 100% 100%); z-index: 3;
+  transition: transform var(--motion);
+}
+.hero-bar {
+  position: absolute; z-index: 1; left: -20%; right: -20%; top: 62%;
+  height: clamp(48px, 8vw, 96px); background: var(--red);
+  transform: rotate(var(--angle));
+}
+.hero-copy { position: relative; z-index: 4; }
+.hero h1 { font-size: var(--step-3); }
+.hero h1 span { display: block; }
+.hero h1 .h1-small { font-size: .42em; letter-spacing: .02em; margin-top: var(--s1); }
+.hero-info {
+  margin-top: var(--s4); padding-left: var(--s3);
+  border-left: var(--rule) solid var(--fg); max-width: 30rem;
+  background: var(--bg);
+}
+.hero-info p { font-size: var(--step-05); }
+.hero-hours { font-weight: 600; }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s1);
+  font-family: var(--font-display); font-weight: var(--w-display);
+  font-size: var(--step-05); text-transform: lowercase; text-decoration: none;
+  padding: var(--s2) var(--s3) 12px; border: var(--rule-thin) solid var(--fg);
+  transition: transform var(--motion), background-color var(--motion), color var(--motion);
+}
+.btn-shape { width: 14px; height: 14px; flex: none; background: currentColor; transition: transform var(--motion); }
+.btn--primary { background: var(--red); color: var(--white); border-color: var(--red); }
+.btn--primary .btn-shape { border-radius: 50%; }
+.btn--ghost { background: var(--bg); color: var(--fg); }
+.btn:hover, .btn:focus-visible { transform: translate(-4px, -4px); box-shadow: none; }
+.btn:hover .btn-shape, .btn:focus-visible .btn-shape { transform: rotate(45deg) scale(1.2); }
+.btn--ghost:hover, .btn--ghost:focus-visible { background: var(--yellow); }
+
+@keyframes roll { from { transform: rotate(-120deg) translateX(-30%); } to { transform: none; } }
+
+/* ---------- facts band: primary grid ---------- */
+.facts { display: grid; grid-template-columns: 1fr; border-bottom: var(--rule) solid var(--fg); }
+.fact { padding: var(--s4) var(--s3); border-bottom: var(--rule) solid var(--fg); position: relative; overflow: hidden; }
+.fact:last-child { border-bottom: 0; }
+.fact--yellow { background: var(--yellow); color: var(--fg); }
+.fact--blue { background: var(--blue); color: var(--white); }
+.fact--red { background: var(--red); color: var(--white); }
+.fact-big {
+  font-family: var(--font-display); font-weight: var(--w-display);
+  font-size: var(--step-4); line-height: .8; letter-spacing: -0.04em; display: block;
+}
+.fact-label { font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--step-1); text-transform: lowercase; display: block; margin-top: var(--s2); }
+.fact p { font-size: var(--step-05); margin: var(--s1) 0 0; max-width: 22rem; }
+.fact-shape { position: absolute; right: var(--s3); top: var(--s3); width: 56px; height: 56px; }
+.fact--blue .fact-shape { background: var(--yellow); border-radius: 50%; }
+.fact--red .fact-shape { background: var(--fg); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+
+/* ---------- section heads ---------- */
+.section { padding: var(--s5) 0; border-bottom: var(--rule) solid var(--fg); }
+.section-head { display: flex; align-items: flex-end; gap: var(--s3); margin-bottom: var(--s4); flex-wrap: wrap; }
+.section-head h2 { font-size: var(--step-3); }
+.section-lede { font-size: var(--step-05); max-width: 34rem; }
+
+/* ---------- menu ---------- */
+.menu-grid { display: grid; grid-template-columns: 1fr; gap: var(--s5); }
+.menu-col { position: relative; }
+.menu-photo { aspect-ratio: 1; margin-bottom: var(--s3); position: relative; overflow: hidden; }
+.menu-photo--square { background: var(--red); }
+.menu-photo--square img { mix-blend-mode: multiply; }
+.menu-photo--circle { border-radius: 50%; }
+.menu-photo--quarter { border-radius: 0 0 100% 0; }
+.menu-photo--quarter img { object-position: 0 0; transform: scale(1.7); transform-origin: 0 0; }
+.menu-col h3 {
+  font-size: var(--step-2); padding-bottom: var(--s2);
+  border-bottom: var(--rule) solid var(--fg); margin-bottom: var(--s2);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s2);
+}
+.menu-key { width: 28px; height: 28px; flex: none; margin-bottom: 6px; }
+.menu-key--square { background: var(--red); }
+.menu-key--circle { background: var(--blue); border-radius: 50%; }
+.menu-key--tri { background: var(--yellow); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-list li {
+  display: flex; justify-content: space-between; gap: var(--s2);
+  padding: 10px 0; border-bottom: var(--rule-thin) solid var(--fg);
+}
+.menu-list .item { font-weight: 600; }
+.menu-list .note { display: block; font-weight: 400; font-size: var(--step--1); }
+.menu-list .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- inside & out: rotated column ---------- */
+.space-grid { display: grid; grid-template-columns: 1fr; gap: var(--s4); }
+.space-title {
+  font-size: var(--step-3); writing-mode: horizontal-tb;
+}
+.patio { position: relative; }
+.patio .photo { aspect-ratio: 3 / 2; position: relative; z-index: 1; }
+.patio-sun {
+  position: absolute; z-index: 2; width: clamp(96px, 22vw, 220px); aspect-ratio: 1;
+  border-radius: 50%; background: var(--yellow); top: calc(-1 * var(--s4)); right: calc(-1 * var(--s2));
+  border: var(--rule) solid var(--fg);
+}
+.patio-bar { position: absolute; z-index: 0; left: calc(-1 * var(--s3)); bottom: calc(-1 * var(--s3)); width: 60%; height: var(--s5); background: var(--blue); }
+.space-copy { display: grid; gap: var(--s4); align-content: start; }
+.space-copy .card { border-top: var(--rule) solid var(--fg); padding-top: var(--s2); }
+.space-copy h3 { font-size: var(--step-2); margin-bottom: var(--s2); }
+.interior { aspect-ratio: 3 / 2; }
+
+/* ---------- visit ---------- */
+.visit { background: var(--fg); color: var(--bg); padding: var(--s5) 0; position: relative; overflow: hidden; }
+.visit h2 { font-size: var(--step-3); color: var(--bg); }
+.visit-grid { display: grid; grid-template-columns: 1fr; gap: var(--s4); position: relative; z-index: 1; }
+.visit dl { margin: 0; display: grid; gap: var(--s3); }
+.visit dt {
+  font-family: var(--font-display); font-weight: var(--w-display); text-transform: lowercase;
+  font-size: var(--step-1); border-bottom: var(--rule-thin) solid var(--bg); padding-bottom: 6px; margin-bottom: var(--s1);
+}
+.visit dd { margin: 0; font-size: var(--step-05); }
+.visit .btn--ghost { background: var(--fg); color: var(--bg); border-color: var(--bg); }
+.visit .btn--ghost:hover, .visit .btn--ghost:focus-visible { background: var(--yellow); color: var(--fg); border-color: var(--yellow); }
+.visit-circle {
+  position: absolute; right: -12vw; bottom: -18vw; width: 52vw; max-width: 640px; aspect-ratio: 1;
+  border-radius: 50%; border: clamp(24px, 4vw, 56px) solid var(--red); z-index: 0;
+}
+
+/* ---------- footer ---------- */
+.site-footer { padding: var(--s4) 0; font-size: var(--step--1); }
+.site-footer .wrap { display: grid; gap: var(--s2); }
+.footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s2); font-weight: 600; }
+.credits a { text-decoration-thickness: 1px; }
+
+/* ---------- ≥641px ---------- */
+@media (min-width: 641px) {
+  .site-nav ul { gap: var(--s4); }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .fact { border-bottom: 0; }
+  .fact--yellow { grid-column: 1 / -1; border-bottom: var(--rule) solid var(--fg); }
+  .fact--blue { border-right: var(--rule) solid var(--fg); }
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+  .visit-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- ≥1025px ---------- */
+@media (min-width: 1025px) {
+  .wrap { padding: 0 var(--s4); }
+  .hero .wrap { grid-template-columns: repeat(12, 1fr); align-items: center; padding-top: var(--s5); padding-bottom: var(--s6); }
+  .hero-copy { grid-column: 1 / 7; }
+  .hero-art { grid-column: 7 / 13; width: 100%; max-width: 620px; }
+  .facts { grid-template-columns: 5fr 4fr 3fr; }
+  .fact--yellow { grid-column: auto; border-bottom: 0; border-right: var(--rule) solid var(--fg); }
+  .fact { padding: var(--s5) var(--s4); }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .menu-col:nth-child(2) { margin-top: var(--s6); }
+  .space-grid { grid-template-columns: auto 7fr 4fr; gap: var(--s5); align-items: start; }
+  .space-title {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: clamp(6rem, 10vw, 9rem); line-height: .8; align-self: stretch; text-align: left;
+  }
+  .visit-grid { grid-template-columns: 5fr 7fr; gap: var(--s6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kreis Coffee, home">
+      <svg class="logo-mark" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--red)"/><circle cx="14" cy="14" r="6" fill="var(--bg)"/></svg>
+      kreis
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#menu">menu</a></li>
+        <li><a href="#patio">patio</a></li>
+        <li><a href="#visit">visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>kreis</span><span>coffee</span><span class="h1-small">east 6th · austin</span></h1>
+        <div class="hero-info">
+          <p>Espresso, pour overs and fresh pastries, plus a big sunny patio to drink them on.</p>
+          <p class="hero-hours">Open every day, 7am–3pm</p>
+          <div class="ctas">
+            <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Kreis+Coffee+East+6th+St+Austin+TX"><span class="btn-shape" aria-hidden="true"></span>get directions</a>
+            <a class="btn btn--ghost" href="#menu"><span class="btn-shape" aria-hidden="true"></span>see the menu</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-bar" aria-hidden="true"></div>
+        <div class="hero-square" aria-hidden="true"></div>
+        <div class="hero-circle photo photo--tint-blue">
+          <img src="assets/openverse-3065fc8e-51c4-4841-9cf4-67342489ea3c.jpg" width="1024" height="683" fetchpriority="high"
+               alt="A latte seen from above, a leaf of foam art in a white cup on a pale table">
+        </div>
+        <div class="hero-tri" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="fact fact--yellow">
+      <span class="fact-big" aria-hidden="true">7–3</span>
+      <span class="fact-label">open every day</span>
+      <p>7am to 3pm, Monday through Sunday. No holiday guessing games.</p>
+    </div>
+    <div class="fact fact--blue">
+      <span class="fact-shape" aria-hidden="true"></span>
+      <span class="fact-label">east 6th st</span>
+      <p>[street number] East 6th St, Austin, TX [zip]</p>
+    </div>
+    <div class="fact fact--red">
+      <span class="fact-shape" aria-hidden="true"></span>
+      <span class="fact-label">sunny patio</span>
+      <p>Lots of seats outside, in the sun.</p>
+    </div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="menu-title">the menu</h2>
+      </div>
+      <p class="section-lede">Three things, done properly. Pastries come in fresh every morning and go when they're gone.</p>
+
+      <div class="menu-grid">
+        <article class="menu-col">
+          <div class="menu-photo menu-photo--square photo">
+            <img src="assets/openverse-031f9134-9018-4282-877c-b147ca6a4d82.jpg" width="960" height="640" loading="lazy"
+                 alt="Espresso pouring from a bottomless portafilter in a thin stream">
+          </div>
+          <h3>espresso <span class="menu-key menu-key--square" aria-hidden="true"></span></h3>
+          <ul class="menu-list">
+            <li><span class="item">Espresso</span><span class="price">[$]</span></li>
+            <li><span class="item">Cortado</span><span class="price">[$]</span></li>
+            <li><span class="item">Cappuccino</span><span class="price">[$]</span></li>
+            <li><span class="item">Latte <span class="note">hot or iced</span></span><span class="price">[$]</span></li>
+            <li><span class="item">Americano</span><span class="price">[$]</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-col">
+          <div class="menu-photo menu-photo--circle photo photo--tint">
+            <img src="assets/openverse-8fe63b74-975e-4b66-87eb-0b79f679969c.jpg" width="960" height="640" loading="lazy"
+                 alt="A barista pours water from a copper gooseneck kettle into a pour-over dripper">
+          </div>
+          <h3>pour over <span class="menu-key menu-key--circle" aria-hidden="true"></span></h3>
+          <ul class="menu-list">
+            <li><span class="item">Single origin <span class="note">rotating, ask what's on</span></span><span class="price">[$]</span></li>
+            <li><span class="item">House blend</span><span class="price">[$]</span></li>
+            <li><span class="item">Iced pour over</span><span class="price">[$]</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-col">
+          <div class="menu-photo menu-photo--quarter photo photo--tint">
+            <img src="assets/openverse-e37a298d-ce68-4c73-b316-a61aff90253e.jpg" width="960" height="640" loading="lazy"
+                 alt="Two golden croissants on a plate beside a knife and a small bowl of jam">
+          </div>
+          <h3>pastries <span class="menu-key menu-key--tri" aria-hidden="true"></span></h3>
+          <ul class="menu-list">
+            <li><span class="item">Croissant</span><span class="price">[$]</span></li>
+            <li><span class="item">[Pastry]</span><span class="price">[$]</span></li>
+            <li><span class="item">[Pastry]</span><span class="price">[$]</span></li>
+            <li><span class="item">[Pastry]</span><span class="price">[$]</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="patio" aria-labelledby="patio-title">
+    <div class="wrap space-grid">
+      <h2 class="space-title" id="patio-title">patio</h2>
+      <div class="patio">
+        <div class="patio-sun" aria-hidden="true"></div>
+        <div class="patio-bar" aria-hidden="true"></div>
+        <div class="photo photo--tint">
+          <img src="assets/openverse-203d3004-acec-456e-9a24-3a160113cc1f.jpg" width="960" height="636" loading="lazy"
+               alt="A sunny patio with metal tables and chairs, a red umbrella and big potted palms">
+        </div>
+      </div>
+      <div class="space-copy">
+        <div class="card">
+          <h3>outside</h3>
+          <p>The patio is big and it gets the sun. Bring a book, your laptop or your dog and stay for a second cup.</p>
+        </div>
+        <div class="card">
+          <h3>inside</h3>
+          <div class="interior photo">
+            <img src="assets/openverse-6b552c5d-94f1-4de0-9154-15c7ba157606.jpg" width="960" height="640" loading="lazy"
+                 alt="A café interior with concrete walls, a hanging menu board and bicycles parked by the counter">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="visit-circle" aria-hidden="true"></div>
+    <div class="wrap visit-grid">
+      <div>
+        <h2 id="visit-title">come by</h2>
+        <div class="ctas">
+          <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Kreis+Coffee+East+6th+St+Austin+TX"><span class="btn-shape" aria-hidden="true"></span>open in maps</a>
+          <a class="btn btn--ghost" href="tel:[phone]"><span class="btn-shape" aria-hidden="true"></span>call us</a>
+        </div>
+      </div>
+      <dl>
+        <div>
+          <dt>where</dt>
+          <dd>[street number] East 6th St<br>Austin, TX [zip]</dd>
+        </div>
+        <div>
+          <dt>when</dt>
+          <dd>Every day, 7am–3pm</dd>
+        </div>
+        <div>
+          <dt>call</dt>
+          <dd>[phone]</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span>Kreis Coffee · East 6th St, Austin</span>
+      <span>Open every day 7am–3pm</span>
+    </div>
+    <p class="credits">Photos (CC0): <a href="https://www.rawpixel.com/image/5916196/image-public-domain-art-coffee">Latte art</a> via Rawpixel ·
+      <a href="https://stocksnap.io/photo/espresso-coffee-RKVW9F72PL">Espresso</a> by Blake Verdoorn ·
+      <a href="https://stocksnap.io/photo/barista-pourover-6B1SUAYDO1">Pour over</a> by Burst ·
+      <a href="https://stocksnap.io/photo/croissants-pastries-0442A07431">Croissants</a> by JESHOOTS.com ·
+      <a href="https://stocksnap.io/photo/patio-furniture-6CA109EECC">Patio</a> by Jay Mantri ·
+      <a href="https://stocksnap.io/photo/places-restaurant-2LWU1SQCKK">Interior</a> by Roman Bozhko</p>
+  </div>
+</footer>
+</body>
+</html>

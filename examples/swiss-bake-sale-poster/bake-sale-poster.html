@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bake Sale — Saturday 20 December — Elm Street Community Hall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f4f0;
+    --fg: #111111;
+    --accent: #e30613;
+    --on-accent: #ffffff;
+    --page: #d9d9d4;
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --w-regular: 400; --w-bold: 700; --w-black: 800;
+    --step-0: 24px; --step-1: 32px; --step-2: 64px; --step-3: 120px; --step-4: 330px;
+    --leading-tight: 0.86; --leading-body: 1.3;
+    --tracking-display: -0.055em;
+    --margin: 64px; --gutter: 24px;
+    --rule-w: 2px;
+  }
+  @page { size: 1200px 1800px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--page); }
+  body { min-height: 100vh; display: grid; place-items: center; overflow: hidden; }
+
+  .poster {
+    width: 1200px; height: 1800px; overflow: hidden; position: relative;
+    background: var(--bg); color: var(--fg); font-family: var(--font);
+    font-variant-numeric: tabular-nums;
+    transform-origin: center;
+    /* 12-col grid: margin 64, gutter 24 */
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--gutter);
+    padding: var(--margin);
+  }
+
+  /* Focal device: one red disc on the grid, bleeding off the right edge on purpose */
+  .disc {
+    position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    background: var(--accent); left: 460px; top: 600px; z-index: 0;
+  }
+  .poster > *:not(.disc) { position: relative; z-index: 1; }
+
+  .top {
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;
+    border-top: var(--rule-w) solid var(--fg); padding-top: 16px;
+    font-size: var(--step-0); font-weight: var(--w-bold); line-height: var(--leading-body);
+  }
+  .top p:nth-child(1) { grid-column: 1 / 7; }
+  .top p:nth-child(2) { grid-column: 7 / -1; font-weight: var(--w-regular); }
+
+  h1 {
+    grid-column: 1 / -1; margin-top: 72px; margin-left: -14px; /* optical: align stem of B to margin */
+    font-size: var(--step-4); font-weight: var(--w-black);
+    letter-spacing: var(--tracking-display); line-height: var(--leading-tight);
+  }
+
+  /* When block: white on red (6.2:1) */
+  .when {
+    grid-column: 7 / -1; align-self: start; margin-top: 150px;
+    color: var(--on-accent); font-weight: var(--w-black);
+    letter-spacing: -0.03em; line-height: 0.95;
+  }
+  .when .day { font-size: var(--step-2); }
+  .when .date { font-size: var(--step-3); }
+  .when .time { font-size: var(--step-2); margin-top: 24px; }
+
+  .info {
+    grid-column: 1 / 7; display: grid; grid-template-columns: 64px 1fr;
+    list-style: none; font-size: var(--step-0); line-height: var(--leading-body);
+  }
+  .info li { display: contents; }
+  .info span, .info p { border-top: var(--rule-w) solid var(--fg); padding: 12px 0 20px; }
+  .info span { font-weight: var(--w-bold); }
+  .info strong { display: block; font-size: var(--step-1); letter-spacing: -0.02em; }
+
+  @media print {
+    html, body { background: none; display: block; }
+    .poster { transform: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="poster" aria-label="Bake sale poster">
+  <div class="disc" aria-hidden="true"></div>
+
+  <header class="top">
+    <p>Charity fundraiser</p>
+    <p>In aid of Riverside Animal Shelter</p>
+  </header>
+
+  <h1>Bake<br>sale.</h1>
+
+  <p class="when">
+    <span class="day">Saturday</span><br>
+    <span class="date">20 Dec</span><br>
+    <span class="time" style="display:inline-block">10am–2pm</span>
+  </p>
+
+  <ol class="info">
+    <li><span>01</span><p><strong>Elm Street Community Hall</strong>Come hungry, bring a friend.</p></li>
+    <li><span>02</span><p><strong>Everything homemade</strong>Cakes, cookies, breads and more.</p></li>
+    <li><span>03</span><p><strong>100% to the animals</strong>All money raised goes to Riverside Animal Shelter.</p></li>
+  </ol>
+</main>
+<script>
+  // Preview scaling only; ?export renders at 1:1 for the PNG.
+  if (!location.search.includes('export')) {
+    const p = document.querySelector('.poster');
+    const fit = () => p.style.transform = `scale(${Math.min(innerWidth / 1260, innerHeight / 1860, 1)})`;
+    addEventListener('resize', fit); fit();
+  }
+</script>
+</body>
+</html>
