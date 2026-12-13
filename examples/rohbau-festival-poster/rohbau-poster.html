@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROHBAU Festival Vol. 01 — 19–20 June 2027 — The Cement Works</title>
+<!-- composition: frame within a frame (ROH / BAU and the date bar box in the photo); runner-up big type / negative space; focal 58%,53% (the open mouth) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f2ed;
+    --fg: #111111;
+    --accent: #c8202a;           /* raw red: blocks and big type only */
+    --on-dark: #f4f2ed;
+    --page: #d9d7d2;
+    --font-display: "Archivo", "Arial Black", sans-serif;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+    --rule: 8px solid var(--bg);
+    --rule-dark: 4px solid var(--fg);
+  }
+  @page { size: 1200px 1800px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--page); }
+  body { min-height: 100vh; display: grid; place-items: center; overflow: hidden; }
+
+  .poster {
+    width: 1200px; height: 1800px; position: relative; overflow: hidden;
+    background: var(--bg); color: var(--fg); font-family: var(--font-display);
+    text-transform: uppercase; transform-origin: center;
+  }
+  .poster > * { position: absolute; }
+
+  /* photo: one image, sliced by two light rules with a red band between them */
+  .photo { left: 0; top: 0; width: 1010px; height: 1172px; display: block; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+  .band { left: 0; top: 664px; width: 1010px; height: 118px; border-top: 12px solid var(--bg); border-bottom: 8px solid var(--bg);
+          background: var(--accent); mix-blend-mode: multiply; }
+
+  .roh, .bau { font-weight: 900; font-variation-settings: "wdth" 62; letter-spacing: -0.02em; line-height: 0.78; }
+  .roh { left: 0; top: 0; width: 802px; height: 430px; background: var(--bg); padding: 46px 0 0 22px; font-size: 505px; }
+  .bau { font-variation-settings: "wdth" 66; left: 300px; top: 1172px; width: 900px; height: 432px; padding: 22px 0 0 22px; font-size: 560px;
+         border-bottom: var(--rule-dark); }
+
+  .tag { white-space: nowrap; left: 956px; top: 24px; writing-mode: vertical-rl; color: var(--on-dark);
+         font: 700 22px/1 var(--font-mono); letter-spacing: 0.04em; }
+
+  .date { left: 1010px; top: 0; width: 190px; height: 1172px; background: var(--accent); color: var(--on-dark);
+          writing-mode: vertical-rl; white-space: nowrap; font-weight: 900; font-variation-settings: "wdth" 62; font-size: 192px; line-height: 190px;
+          padding-top: 28px; letter-spacing: -0.01em; }
+
+  .slogan { inset: 0; font-weight: 900; font-variation-settings: "wdth" 62; font-size: 84px; line-height: 98px; color: var(--on-dark); }
+  .slogan span { position: absolute; width: 402px; height: 98px; padding-left: 30px; transform-origin: 0 0; transform: rotate(-8.5deg); }
+  .slogan span:first-child { left: 38px; top: 942px; background: var(--fg); }
+  .slogan span:last-child { left: 101px; top: 1062px; background: var(--accent); }
+  .lineup { left: 0; top: 1172px; width: 300px; height: 628px; background: var(--fg); list-style: none;
+            border-top: 10px solid var(--accent); padding: 30px 26px; }
+  .lineup li { font-weight: 800; font-variation-settings: "wdth" 62; font-size: 46px; line-height: 1; white-space: nowrap; color: var(--on-dark);
+               padding: 22px 0 26px; border-bottom: 2px solid var(--on-dark); }
+  .lineup li:first-child { padding-top: 0; }
+  .lineup li:last-child { border-bottom: 0; }
+  .lineup li:nth-child(even) { color: var(--accent); }
+
+  .headline { white-space: nowrap; left: 322px; top: 1632px; font-weight: 900; font-variation-settings: "wdth" 62; font-size: 73px; line-height: 1; color: var(--accent); }
+  .foot { left: 330px; top: 1740px; width: 846px; display: flex; justify-content: space-between;
+          font: 700 22px/1 var(--font-mono); letter-spacing: 0.04em; }
+
+  /* print grain over everything */
+  .grain { inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.35;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  @media print {
+    html, body { background: none; display: block; }
+    .poster { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="poster" aria-label="Rohbau festival poster">
+  <img class="photo" src="assets/rohbau-photo.jpg" alt="Close-up of a singer screaming, eyes shut, wet hair across the face" width="1010" height="1172">
+  <div class="band" aria-hidden="true"></div>
+
+  <h1 class="roh" aria-label="Rohbau">ROH</h1>
+  <p class="tag">Rohbau Festival Vol. 01 ■ Two days of noise</p>
+  <p class="date">19–20 June 2027</p>
+
+  <p class="slogan"><span>No polish.</span><span>No mercy.</span></p>
+
+  <ol class="lineup" aria-label="Line-up">
+    <li>Gravel Saints</li>
+    <li>Mother Static</li>
+    <li>Kiln</li>
+    <li>Dead Quarry</li>
+    <li>Ash Parade</li>
+    <li>Null Sister</li>
+  </ol>
+  <p class="bau" aria-hidden="true">BAU</p>
+  <h2 class="headline">Vanta Hall + Iron Lung Choir</h2>
+  <p class="foot"><span>The Cement Works, Gate 3</span><span>Tickets: [URL] &nbsp; 18+</span></p>
+
+  <div class="grain" aria-hidden="true"></div>
+</main>
+<script>
+  // Preview scaling only; ?export renders at 1:1 for the PNG.
+  if (!location.search.includes('export')) {
+    const p = document.querySelector('.poster');
+    const fit = () => p.style.transform = `scale(${Math.min(innerWidth / 1260, innerHeight / 1860, 1)})`;
+    addEventListener('resize', fit); fit();
+  }
+</script>
+</body>
+</html>

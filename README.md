@@ -8,7 +8,7 @@ A Claude skill that designs and builds **websites, posters, app screens, dashboa
 "make me a swiss-style poster for my friend's bake sale"
 ```
 
-<img src="examples/rohbau-festival-poster/rohbau-poster-v3.png" alt="Brutalist poster for the Rohbau music festival" width="600">
+<img src="examples/rohbau-festival-poster/rohbau-poster.png" alt="Brutalist poster for the Rohbau music festival" width="600">
 
 | ![swiss poster](examples/swiss-bake-sale-poster/bake-sale-poster.png) | ![brutalist poster](examples/brutalist-zine-poster/poster.png) | ![minimal poster](examples/minimal-open-mic-poster/open-mic-poster.png) |
 |---|---|---|
