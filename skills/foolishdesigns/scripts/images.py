@@ -14,6 +14,7 @@ Pexels (PEXELS_API_KEY). Force one with --provider unsplash|pexels|stock|openver
 registered with Unsplash (their API terms); Pexels and Openverse photos are downloaded to --out.
 Every `use` appends the required credit to <out>/CREDITS.md and prints an HTML credit line.
 """
+import html
 import json
 import os
 import re
@@ -28,7 +29,19 @@ STOCK_SOURCES = "stocksnap,wordpress,rawpixel,nappy,woc_tech"
 ORIENT = {"pexels": {"squarish": "square"}, "openverse": {"landscape": "wide", "portrait": "tall", "squarish": "square"}}
 
 
+def is_web(url):
+    return str(url).lower().startswith(("https://", "http://"))
+
+
+def link(url, text):
+    """Titles, names and URLs come from strangers' uploads and end up in the user's page: escape them all."""
+    text = html.escape(str(text))
+    return f'<a href="{html.escape(url)}">{text}</a>' if is_web(url) else text
+
+
 def get(url, headers=None, data=None):
+    if not is_web(url):  # urllib would happily read file:// paths named by a search result
+        raise ValueError(f"not a web address: {url}")
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
@@ -41,7 +54,7 @@ def norm_unsplash(p):
             "thumb": p["urls"]["small"], "width": p["width"], "height": p["height"],
             "alt": p.get("alt_description") or p.get("description") or "",
             "page": p["links"]["html"], "track": p["links"]["download_location"],
-            "credit_html": f'Photo by <a href="{prof}?{UTM}">{name}</a> on <a href="https://unsplash.com/?{UTM}">Unsplash</a>',
+            "credit_html": f'Photo by {link(f"{prof}?{UTM}", name)} on {link(f"https://unsplash.com/?{UTM}", "Unsplash")}',
             "credit_text": f"Photo by {name} on Unsplash ({p['links']['html']})", "license": "Unsplash License"}
 
 
@@ -49,7 +62,7 @@ def norm_pexels(p):
     return {"id": "pexels:%s" % p["id"], "provider": "pexels", "url": p["src"]["large2x"],
             "thumb": p["src"]["medium"], "width": p["width"], "height": p["height"], "alt": p.get("alt") or "",
             "page": p["url"], "track": None,
-            "credit_html": f'Photo by <a href="{p["photographer_url"]}">{p["photographer"]}</a> on <a href="https://www.pexels.com">Pexels</a>',
+            "credit_html": f'Photo by {link(p["photographer_url"], p["photographer"])} on {link("https://www.pexels.com", "Pexels")}',
             "credit_text": f"Photo by {p['photographer']} on Pexels ({p['url']})", "license": "Pexels License"}
 
 
@@ -63,7 +76,7 @@ def norm_openverse(p):
     return {"id": "openverse:" + p["id"], "provider": "openverse", "source": source, "url": p["url"],
             "thumb": p.get("thumbnail") or p["url"], "width": p.get("width"), "height": p.get("height"),
             "alt": p.get("title") or "", "page": p.get("foreign_landing_url"), "track": None,
-            "credit_html": f'<a href="{p.get("foreign_landing_url")}">{title}</a> {who}, <a href="{p.get("license_url")}">{lic}</a>',
+            "credit_html": f'{link(p.get("foreign_landing_url"), title)} {html.escape(who)}, {link(p.get("license_url"), lic)}',
             "credit_text": p.get("attribution") or f'"{title}" {who} ({lic})', "license": lic}
 
 
@@ -141,6 +154,8 @@ def use(ids, out):
             w, h = pixel_size(data)
             if w:
                 r = {**r, "width": w, "height": h}
+            else:
+                print(f"note: {i} may not be an image; open {src} before using it", file=sys.stderr)
             if w and w < 1600:
                 print(f"note: {i} is {w}px wide: fine for cards and half-width slots, too soft for a full-width hero", file=sys.stderr)
         with open(os.path.join(out, "CREDITS.md"), "a", encoding="utf-8") as f:
@@ -168,6 +183,14 @@ def selftest():
     assert pixel_size(png) == (640, 480)
     jpg = b"\xff\xd8" + b"\xff\xe0\x00\x04ab" + b"\xff\xc0\x00\x11\x08" + (300).to_bytes(2, "big") + (960).to_bytes(2, "big") + b"\x03" + b"\x00" * 12
     assert pixel_size(jpg) == (960, 300)
+    bad = norm_openverse({"id": "b", "url": "u", "license": "by", "title": "<img onerror=x>", "creator": "<script>",
+                          "foreign_landing_url": "javascript:alert(1)"})["credit_html"]
+    assert "<" not in bad and "javascript:" not in bad and "None" not in bad, bad
+    try:
+        get("file:///etc/hostname")
+        raise AssertionError("file:// was read")
+    except ValueError:
+        pass
     print("selftest ok")
 
 

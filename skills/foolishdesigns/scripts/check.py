@@ -2,12 +2,15 @@
 """foolishdesigns self-check: python3 check.py page.html [style.css ...] | --selftest
 Prints FAIL/WARN lines. Exit 1 if any FAIL. Standard library only."""
 import datetime
+import os
 import re
 import sys
+import tempfile
 
 OVERUSED_FONTS = {"inter", "roboto", "open sans", "poppins", "montserrat", "lato",
                   "arial", "helvetica", "helvetica neue", "system-ui", "sans-serif", "serif"}
-GENERIC = {"sans-serif", "serif", "monospace", "system-ui", "ui-monospace", "cursive"}
+GENERIC = {"sans-serif", "serif", "monospace", "system-ui", "ui-monospace", "cursive",
+           "inherit", "initial", "unset", "revert"}
 
 
 def lum(hex_):
@@ -98,7 +101,8 @@ def check(html, css):
 
     # hardcoded colours outside custom-property declarations
     no_tokens = re.sub(r"--[\w-]+\s*:[^;]+;", "", css_nc)
-    hard = re.findall(r":[^;{}]*?(#[0-9a-fA-F]{3,8})\b", no_tokens)
+    blocks = " ; ".join(re.findall(r"\{([^{}]*)\}", no_tokens))  # declarations only, so #id selectors don't count
+    hard = re.findall(r":[^;]*?(#[0-9a-fA-F]{3,8})\b", blocks)
     if hard:
         warns.append(f"{len(hard)} colour(s) hardcoded outside tokens, e.g. {hard[0]}")
 
@@ -142,6 +146,20 @@ def check(html, css):
     return list(dict.fromkeys(fails)), list(dict.fromkeys(warns))
 
 
+def run(paths):
+    """Each page is checked on its own, so one good page can't hide another's missing title or lang."""
+    read = lambda p: open(p, encoding="utf-8").read()
+    css = "".join(read(p) for p in paths if p.endswith(".css"))
+    pages = [p for p in paths if not p.endswith(".css")]
+    fails, warns = [], []
+    for p in pages or [None]:
+        f, w = check(read(p) if p else "", css)
+        tag = f"{p}: " if len(pages) > 1 else ""
+        fails += [tag + x for x in f]
+        warns += [tag + x for x in w]
+    return fails, warns
+
+
 def selftest():
     bad = """<html><style>:root{--bg:#ffffff;--fg:#ffff00;--font:"Inter",sans-serif}
     .x{color:var(--fg);background:var(--bg);font-family:var(--font);transition:all .2s}
@@ -178,6 +196,13 @@ def selftest():
     f, _ = check("<html lang=en><title>t</title><p>Sunday</p><p>19 December 2026</p></html>", "")
     assert any("Saturday" in x for x in f), f
     assert any("composition" in x for x in check("<html lang=en><title>t</title></html>", "")[1])
+    assert check('<style>a{font-family:"Jost"}b{font-family:"Outfit"}c{font-family:inherit}.a:hover #add{margin:0}</style>', "") == ([], [])
+    with tempfile.TemporaryDirectory() as d:
+        for name, body in (("a.html", good), ("b.html", "<html></html>")):
+            with open(os.path.join(d, name), "w") as fh:
+                fh.write(body)
+        f, _ = run([os.path.join(d, "a.html"), os.path.join(d, "b.html")])
+        assert any("b.html: <html> has no lang" in x for x in f), f
     print("selftest ok")
 
 
@@ -187,9 +212,7 @@ if __name__ == "__main__":
         sys.exit(0)
     if not sys.argv[1:]:
         sys.exit(__doc__)
-    html = "".join(open(p, encoding="utf-8").read() for p in sys.argv[1:] if not p.endswith(".css"))
-    css = "".join(open(p, encoding="utf-8").read() for p in sys.argv[1:] if p.endswith(".css"))
-    fails, warns = check(html, css)
+    fails, warns = run(sys.argv[1:])
     for x in fails:
         print("FAIL", x)
     for x in warns:

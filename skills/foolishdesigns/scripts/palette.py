@@ -134,8 +134,8 @@ if __name__ == "__main__":
     dark = "--dark" in a
     if a[0] == "from":
         cols = parse(" ".join(x for x in a[1:] if not x.startswith("--")))
-        if len(cols) < 2:
-            sys.exit("need at least 2 hex colours or a coolors.co palette link")
+        if len(set(cols)) < 2:
+            sys.exit("need at least 2 different hex colours or a coolors.co palette link")
         report(cols, dark, "given")
     else:
         seed = a[a.index("--seed") + 1].lower() if "--seed" in a else None
